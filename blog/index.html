@@ -1,17 +1,727 @@
 ---
 title: Blog
-description: Keep up with the latest news.
-image: https://source.unsplash.com/MqJX_8EaStM/2000x1322?a=.png
+description: Entries of my life
+pagination:
+  enabled: true
+  per_page: 6
 ---
 
-<section class="hero" style="background-image: url({% include relative-src.html src=page.image %})">
+<section class="hero" style="background-image: url(../images/blog.jpeg);" id="section-1">
+	<div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 100%);"></div>
 	<div class="inner-hero text-container">
 		<div class="hero-text-container">
 			<h1 class="editable">My Blog</h1>
-			<p class="subtext editable">Coming soon! I WILL DEFINITELY WRITE SOMETHING.</p>
+			<p class="subtext editable">I figured journaling down my life experiences would make them even more meaningful ✨</p>
+			<p class="subtext editable">Hope you have fun reading them too!</p>
 		</div>
 	</div>
+	<div class="learn-more"><a href="#learn-more" style="color: white;">Check it out! <span class="arrow">&#x25BC;</span></a></div>
 </section>
+
+<section class="blog-section" id="learn-more">
+    <div class="text-container">
+        <!-- Search and Filter Controls -->
+        <div class="blog-controls">
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search for an entry..." class="search-bar">
+                <button id="searchBtn" class="search-btn">🔍</button>
+            </div>
+            
+            <div class="filter-controls">
+                <select id="sortSelect" class="sort-dropdown">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="relevant">Most Relevant</option>
+                </select>
+
+				<select id="tagFilter" class="tag-filter-dropdown">
+                    <option value="all">All Tags</option>
+                    <!-- Tags will be populated by JavaScript -->
+                </select>
+                
+                <select id="perPageSelect" class="per-page-dropdown">
+                    <option value="6">6 per page</option>
+                    <option value="12">12 per page</option>
+                    <option value="18">18 per page</option>
+                    <option value="all">Show All</option>
+                </select>
+            </div>
+        </div>
+
+		<!-- Active filters display -->
+        <div class="active-filters" id="activeFilters" style="display: none;">
+            <span class="filter-label">Active filters:</span>
+            <div class="filter-tags" id="filterTags"></div>
+            <button class="clear-filters-btn" id="clearFilters">Clear All</button>
+        </div>
+
+		<!-- Blog Posts Grid -->
+        <div class="blog-posts-grid" id="blogGrid">
+            {% assign sorted_posts = site.posts | sort: 'date' | reverse %}
+            {% for post in sorted_posts %}
+                <article class="blog-card" data-date="{{ post.date | date: '%Y-%m-%d' }}" data-categories="{{ post.categories | join: ' ' }}">
+                    <div class="blog-card-image">
+                        {% if post.image %}
+                            <img src="{% include relative-src.html src=post.image %}" alt="{{ post.title }}">
+                        {% else %}
+                            <div class="placeholder-image">📝</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="blog-card-content">
+                        <div class="blog-card-meta">
+                            <span class="blog-date">{{ post.date | date: "%B %d, %Y" }}</span>
+                            {% if post.categories %}
+                                <div class="blog-categories">
+                                    {% for category in post.categories %}
+                                        <span class="category-tag">{{ category }}</span>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <h3 class="blog-card-title">
+                            <a href="{% include relative-src.html src=post.url %}">{{ post.title }}</a>
+                        </h3>
+                        
+                        <p class="blog-card-description">
+                            {{ post.description | default: post.excerpt | strip_html | truncate: 120 }}
+                        </p>
+                        
+                        <!-- <div class="blog-card-footer">
+                            {% if post.author_staff_member %}
+                                <span class="blog-author">By {{ site.staff_members | where: "slug", post.author_staff_member | first | map: "name" | first }}</span>
+                            {% endif %}
+                            <a href="{% include relative-src.html src=post.url %}" class="see-more-btn">See More →</a>
+                        </div> -->
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+
+		<!-- No Results Message -->
+        <div id="noResults" class="no-results" style="display: none;">
+            <p>No posts found matching your search criteria.</p>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination-container" id="paginationContainer">
+            <div class="pagination">
+                <button id="prevPage" class="pagination-btn" disabled>← Previous</button>
+                <div class="page-numbers" id="pageNumbers"></div>
+                <button id="nextPage" class="pagination-btn">Next →</button>
+            </div>
+            <div class="pagination-info">
+                <span id="paginationInfo">Showing 1-6 of {{ site.posts | size }} posts</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .blog-section {
+        padding: 60px 0;
+    }
+
+    .blog-controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 40px;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .search-container {
+        display: flex;
+        gap: 10px;
+        flex: 1;
+		min-width: 80%;
+    }
+
+	.search-bar:focus {
+        outline: none;
+        border-color: #4CAF50;
+    }
+
+    .search-btn {
+        padding: 12px 16px;
+        background: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background 0.3s ease;
+    }
+
+    .search-btn:hover {
+        background: #45a049;
+    }
+
+	.tag-filter-dropdown {
+        padding: 12px 16px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        font-size: 14px;
+        background: white;
+        cursor: pointer;
+        min-width: 120px;
+    }
+
+    .active-filters {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 20px;
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 8px;
+        flex-wrap: wrap;
+    }
+
+    .filter-label {
+        font-weight: 600;
+        color: #555;
+        font-size: 14px;
+    }
+
+    .filter-tags {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .filter-controls {
+        display: flex;
+        gap: 15px;
+    }
+
+	.active-filter-tag {
+        background: #4CAF50;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .remove-filter {
+        background: none;
+        border: none;
+        color: white;
+        cursor: pointer;
+        font-size: 16px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+    }
+
+    .remove-filter:hover {
+        color: #ddd;
+    }
+
+    .clear-filters-btn {
+        background: #dc3545;
+        color: white;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 12px;
+        transition: background 0.3s ease;
+    }
+
+    .sort-dropdown,
+    .per-page-dropdown {
+        padding: 12px 16px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        font-size: 14px;
+        background: white;
+        cursor: pointer;
+    }
+
+	.clear-filters-btn:hover {
+        background: #c82333;
+    }
+
+	.search-bar:focus {
+        outline: none;
+        border-color: #4CAF50;
+    }
+
+    .search-btn {
+        padding: 12px 16px;
+        background: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background 0.3s ease;
+    }
+
+    .search-btn:hover {
+        background: #45a049;
+    }
+
+    .filter-controls {
+        display: flex;
+        gap: 15px;
+    }
+
+    .sort-dropdown,
+    .per-page-dropdown {
+        padding: 12px 16px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        font-size: 14px;
+        background: white;
+        cursor: pointer;
+    }
+
+	.placeholder-image {
+        width: 100%;
+        height: 100%;
+        background: #f0f0f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 48px;
+        color: #ccc;
+    }
+
+    .blog-card-content {
+        padding: 24px;
+    }
+
+    .blog-card-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+    }
+
+    .blog-date {
+        color: #666;
+        font-size: 14px;
+    }
+
+    .blog-categories {
+        display: flex;
+        gap: 8px;
+    }
+
+    .category-tag {
+        background: #e8f5e8;
+        color: #4CAF50;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+	.blog-card-title {
+        margin: 0 0 12px 0;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .blog-card-title a {
+        color: #333;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .blog-card-title a:hover {
+        color: #4CAF50;
+    }
+
+    .blog-card-description {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    .blog-card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .blog-author {
+        color: #888;
+        font-size: 14px;
+    }
+
+    .see-more-btn {
+        color: #4CAF50;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s ease;
+    }
+
+    .see-more-btn:hover {
+        color: #45a049;
+    }
+
+	.pagination-container {
+        margin-top: 40px;
+        text-align: center;
+    }
+
+    .pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .pagination-btn {
+        padding: 10px 20px;
+        background: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+    .pagination-btn:hover:not(:disabled) {
+        background: #45a049;
+    }
+
+    .pagination-btn:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+    }
+
+    .page-numbers {
+        display: flex;
+        gap: 5px;
+    }
+
+	.page-number {
+        padding: 8px 12px;
+        background: #f0f0f0;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+    .page-number.active {
+        background: #4CAF50;
+        color: white;
+    }
+
+    .page-number:hover:not(.active) {
+        background: #e0e0e0;
+    }
+
+    .pagination-info {
+        color: #666;
+        font-size: 14px;
+    }
+
+    .no-results {
+        text-align: center;
+        padding: 60px 20px;
+        color: #666;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .blog-controls {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+		.search-container {
+            max-width: none;
+        }
+
+        .filter-controls {
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+		.tag-filter-dropdown {
+            min-width: 100px;
+        }
+
+        .blog-posts-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Blog functionality variables
+        const searchInput = document.getElementById('searchInput');
+        const sortSelect = document.getElementById('sortSelect');
+        const tagFilter = document.getElementById('tagFilter');
+        const perPageSelect = document.getElementById('perPageSelect');
+        const blogGrid = document.getElementById('blogGrid');
+        const noResults = document.getElementById('noResults');
+        const paginationContainer = document.getElementById('paginationContainer');
+        const prevPageBtn = document.getElementById('prevPage');
+        const nextPageBtn = document.getElementById('nextPage');
+        const pageNumbers = document.getElementById('pageNumbers');
+        const paginationInfo = document.getElementById('paginationInfo');
+        const activeFilters = document.getElementById('activeFilters');
+        const filterTags = document.getElementById('filterTags');
+        const clearFilters = document.getElementById('clearFilters');
+
+        let allPosts = Array.from(document.querySelectorAll('.blog-card'));
+        let filteredPosts = [...allPosts];
+        let currentPage = 1;
+        let postsPerPage = 6;
+
+		// Initialize tag filter dropdown
+        initializeTagFilter();
+
+		// Search functionality
+        searchInput.addEventListener('input', function() {
+            filterAndDisplayPosts();
+        });
+
+        // Sort functionality
+        sortSelect.addEventListener('change', function() {
+            filterAndDisplayPosts();
+        });
+
+		// Tag filter functionality
+        tagFilter.addEventListener('change', function() {
+            filterAndDisplayPosts();
+        });
+
+        // Per page functionality
+        perPageSelect.addEventListener('change', function() {
+            postsPerPage = parseInt(this.value) || allPosts.length;
+            currentPage = 1;
+            filterAndDisplayPosts();
+        });
+
+		// Clear filters functionality
+        clearFilters.addEventListener('click', function() {
+            searchInput.value = '';
+            tagFilter.value = 'all';
+            sortSelect.value = 'newest';
+            filterAndDisplayPosts();
+        });
+
+        // Pagination functionality
+        prevPageBtn.addEventListener('click', function() {
+            if (currentPage > 1) {
+                currentPage--;
+                displayPosts();
+            }
+        });
+
+        nextPageBtn.addEventListener('click', function() {
+            const totalPages = Math.ceil(filteredPosts.length / postsPerPage);
+            if (currentPage < totalPages) {
+                currentPage++;
+                displayPosts();
+            }
+        });
+
+		function initializeTagFilter() {
+            // Get all unique tags from posts
+            const allTags = new Set();
+            allPosts.forEach(post => {
+                const categories = post.dataset.categories.split(' ').filter(cat => cat.length > 0);
+                categories.forEach(category => allTags.add(category));
+            });
+
+            // Sort tags alphabetically
+            const sortedTags = Array.from(allTags).sort();
+
+            // Populate tag filter dropdown
+            sortedTags.forEach(tag => {
+                const option = document.createElement('option');
+                option.value = tag;
+                option.textContent = tag.charAt(0).toUpperCase() + tag.slice(1);
+                tagFilter.appendChild(option);
+            });
+        }
+
+		function filterAndDisplayPosts() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const sortBy = sortSelect.value;
+            const selectedTag = tagFilter.value;
+
+            // Filter posts
+            filteredPosts = allPosts.filter(post => {
+                const title = post.querySelector('.blog-card-title').textContent.toLowerCase();
+                const description = post.querySelector('.blog-card-description').textContent.toLowerCase();
+                const categories = post.dataset.categories.toLowerCase();
+                
+                // Check search term
+                const matchesSearch = title.includes(searchTerm) || 
+                                    description.includes(searchTerm) || 
+                                    categories.includes(searchTerm);
+
+                // Check tag filter
+                const matchesTag = selectedTag === 'all' || 
+                                 post.dataset.categories.toLowerCase().includes(selectedTag.toLowerCase());
+
+                return matchesSearch && matchesTag;
+            });
+
+            // Sort posts
+            filteredPosts.sort((a, b) => {
+                const dateA = new Date(a.dataset.date);
+                const dateB = new Date(b.dataset.date);
+                
+                switch(sortBy) {
+                    case 'oldest':
+                        return dateA - dateB;
+                    case 'newest':
+                        return dateB - dateA;
+                    case 'relevant':
+                        const scoreA = getRelevanceScore(a, searchTerm);
+                        const scoreB = getRelevanceScore(b, searchTerm);
+                        return scoreB - scoreA;
+                    default:
+                        return dateB - dateA;
+                }
+            });
+
+			currentPage = 1;
+            displayPosts();
+            updateActiveFilters();
+        }
+
+		function updateActiveFilters() {
+            const searchTerm = searchInput.value;
+            const selectedTag = tagFilter.value;
+            const hasActiveFilters = searchTerm || selectedTag !== 'all';
+
+            if (hasActiveFilters) {
+                activeFilters.style.display = 'flex';
+                filterTags.innerHTML = '';
+
+                // Add search filter tag
+                if (searchTerm) {
+                    const searchTag = document.createElement('span');
+                    searchTag.className = 'active-filter-tag';
+                    searchTag.innerHTML = `
+                        Search: "${searchTerm}"
+                        <button class="remove-filter" onclick="clearSearchFilter()">×</button>
+                    `;
+                    filterTags.appendChild(searchTag);
+                }
+
+                // Add tag filter tag
+                if (selectedTag !== 'all') {
+                    const tagTag = document.createElement('span');
+                    tagTag.className = 'active-filter-tag';
+                    tagTag.innerHTML = `
+                        Tag: ${selectedTag.charAt(0).toUpperCase() + selectedTag.slice(1)}
+                        <button class="remove-filter" onclick="clearTagFilter()">×</button>
+                    `;
+                    filterTags.appendChild(tagTag);
+                }
+            } else {
+                activeFilters.style.display = 'none';
+            }
+        }
+
+		// Global functions for removing individual filters
+        window.clearSearchFilter = function() {
+            searchInput.value = '';
+            filterAndDisplayPosts();
+        };
+
+        window.clearTagFilter = function() {
+            tagFilter.value = 'all';
+            filterAndDisplayPosts();
+        };
+
+        function getRelevanceScore(post, searchTerm) {
+            if (!searchTerm) return 0;
+            
+            const title = post.querySelector('.blog-card-title').textContent.toLowerCase();
+            const description = post.querySelector('.blog-card-description').textContent.toLowerCase();
+            
+            let score = 0;
+            score += (title.match(new RegExp(searchTerm, 'g')) || []).length * 3;
+            score += (description.match(new RegExp(searchTerm, 'g')) || []).length;
+            
+            return score;
+        }
+
+        function displayPosts() {
+            // Hide all posts
+            allPosts.forEach(post => {
+                post.style.display = 'none';
+            });
+
+            // Show filtered posts for current page
+            const startIndex = (currentPage - 1) * postsPerPage;
+            const endIndex = startIndex + postsPerPage;
+            const postsToShow = filteredPosts.slice(startIndex, endIndex);
+
+            if (postsToShow.length === 0) {
+				noResults.style.display = 'block';
+                paginationContainer.style.display = 'none';
+            } else {
+                noResults.style.display = 'none';
+                paginationContainer.style.display = 'block';
+                
+                postsToShow.forEach(post => {
+                    post.style.display = 'block';
+                });
+            }
+
+            updatePagination();
+        }
+
+        function updatePagination() {
+            const totalPages = Math.ceil(filteredPosts.length / postsPerPage);
+            const startItem = (currentPage - 1) * postsPerPage + 1;
+            const endItem = Math.min(currentPage * postsPerPage, filteredPosts.length);
+
+            // Update pagination buttons
+            prevPageBtn.disabled = currentPage === 1;
+            nextPageBtn.disabled = currentPage === totalPages || totalPages === 0;
+
+            // Update page numbers
+            pageNumbers.innerHTML = '';
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+                    const pageBtn = document.createElement('button');
+                    pageBtn.className = 'page-number' + (i === currentPage ? ' active' : '');
+                    pageBtn.textContent = i;
+                    pageBtn.addEventListener('click', function() {
+                        currentPage = i;
+                        displayPosts();
+                    });
+					pageNumbers.appendChild(pageBtn);
+                } else if (i === currentPage - 2 || i === currentPage + 2) {
+                    const ellipsis = document.createElement('span');
+                    ellipsis.textContent = '...';
+                    ellipsis.className = 'ellipsis';
+                    pageNumbers.appendChild(ellipsis);
+                }
+            }
+
+            // Update pagination info
+            paginationInfo.textContent = `Showing ${startItem}-${endItem} of ${filteredPosts.length} posts`;
+        }
+
+        // Initialize
+        filterAndDisplayPosts();
+    });
+</script>
 
 <!-- <section>
 	<div class="text-container">
