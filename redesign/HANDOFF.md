@@ -1,11 +1,11 @@
 # Vi's website redesign: handoff
 
-Status as of 2026-11-30. Everything lives on the `redesign` branch in `redesign/`.
+Status as of 2026-12-01. Everything lives on the `redesign` branch in `redesign/`.
 Read this first, then open the three HTML files. They are single-file pages with no build step.
 
 ## 1. The goal
 
-A personal site for **Vi Do** (she/her). She is a UBC Computer Science student, a software engineering intern (AWS Lambda) and soon a new-grad SWE. She is Vietnamese and into hiking, climbing, biking, music, blogging and Arduino.
+A personal site for **Vi Do** (she/her). She is a UBC Computer Science student with internships at Sanofi, Mercury, Mastercard and Wealthsimple, and incoming roles at HubSpot and NVIDIA in 2027. She is Vietnamese and into hiking, climbing, biking, music, blogging and Arduino.
 
 The site has two parts:
 
@@ -18,13 +18,13 @@ The portfolio stays black and white so that **the room is the first real color a
 
 | Path | What it is |
 |---|---|
-| `redesign/index.html` | **The chosen front page** ("Pro" + topo background + translucent cards). |
+| `redesign/index.html` | **The chosen front page** ("Pro" + topo background + translucent cards + company logos), with Vi's real experience. |
 | `redesign/room/index.html` | **The 3D room**. It also contains an older portfolio view and a hallway (see section 5). `room/#door` opens the hallway and `room/#room` opens the room. |
 | `redesign/explorations/front-options.html` | The three front-page directions Vi chose from (Keynote, Pro, Bento). Kept for reference only. |
 | `redesign/HANDOFF.md` | This file. |
 
 The same pages were first published as claude.ai Artifacts. Those links are **private** (only Vi can open them), so the repo copies point at each other instead.
-- Front page: https://claude.ai/artifact/2JpicGcmrqHp6q9Pc3oBG4 (version 2 = this file)
+- Front page: https://claude.ai/artifact/2JpicGcmrqHp6q9Pc3oBG4 (version 5 = this file)
 - Options: https://claude.ai/artifact/MVf724nrZaZJLErtzVtDz8
 - Room: https://claude.ai/artifact/SG7etE6KKjSk8LHKEZVjwy. Its version history also holds the older room styles: v1 side-scroller, v3 ink, v4 dither.
 
@@ -65,6 +65,12 @@ The same pages were first published as claude.ai Artifacts. Those links are **pr
 4. Vi said text was unreadable when the lit pattern ran behind it, and asked for "more card-like with some opacity". Every section is now a **translucent card**: 78% white in light mode, 72% near-black in dark.
    - A frosted blur was tried and rejected. It erased the effect inside cards, because a thin line blurred by 12px all but disappears.
    - With plain translucency, lit lines show through at about a fifth of their strength and the text stays readable.
+5. Vi sent her real experience, teaching and projects, plus her public email and LinkedIn (December 2026). They replaced every placeholder role; see section 6.
+6. Vi asked for **orange in dark mode too**, so `--hot` is `#ff6a13` in both themes. The blue "inverse" is gone.
+7. Vi asked for two experience changes:
+   - the year should show the **first experience card visible on screen**, not the card crossing the middle;
+   - each card should show its **company logo** on the right of the name, gray by default and in its real colors on hover, with the card slightly highlighted.
+8. Vi added HubSpot's location (Cambridge, MA).
 
 ## 4. Front page (`redesign/index.html`): how it works
 
@@ -72,7 +78,7 @@ The same pages were first published as claude.ai Artifacts. Those links are **pr
 - **Colors** are CSS tokens on `:root`, with dark values in both `@media (prefers-color-scheme: dark)` and `:root[data-theme="dark"]`.
   - Light: `--bg #f5f5f7`, `--fg #1d1d1f`, cards `rgba(255,255,255,.78)`.
   - Dark: `--bg #000`, cards `rgba(22,22,24,.72)`.
-  - The touch color `--hot` is `#ff6a13` in light mode. In dark mode it is `#0095ec`, the exact RGB inverse, as Vi asked.
+  - The touch color `--hot` is `#ff6a13` (orange) in both themes. An earlier version used the RGB inverse `#0095ec` in dark mode; Vi asked for orange instead.
   - The status dot and `::selection` also use `--hot`. Nothing else is colored.
 - **Type:** Geist (300–600) and Geist Mono from Google Fonts.
 
@@ -82,14 +88,20 @@ The same pages were first published as claude.ai Artifacts. Those links are **pr
    - kicker, then a huge "Vi Do" whose letters sharpen in from a blur;
    - email, GitHub and LinkedIn icons beside the name, wrapping under it on narrow screens. On hover the circle fills and the caption "decodes" into the handle. The email icon **copies** the address; it does not use a `mailto:` link.
    - intro sentence, coordinates, Vancouver time.
-3. **Experience:** a sticky card with an **odometer year** that rolls as each role card crosses the middle of the screen (IntersectionObserver with `rootMargin -48%`), next to one card per role.
-4. **Tech specs:** a `dl` styled like Apple's spec sheets.
-5. **Projects:** rows; hovering slides in a solid pill fill.
-6. **Off the clock:** the "About me →" door button.
-7. **Footer card.**
+3. **Experience:** a sticky card with an **odometer year**, next to one card per role.
+   - The year shows the **first card visible on screen**. "On screen" starts below the nav (on phones, below the pinned year strip), and a card counts once 24px of it shows. This is `P.pick()`, run on scroll, on resize and when the web fonts finish loading.
+   - Each card shows its company logo (`LOGOS{}`, inline SVG) on the right of the name row. Logos are grayscale at 42% opacity. Hovering a card brightens and lifts it (`--card-hi`, `--card-shadow-hi`) and shows the logo in its real colors. Touch screens (`hover: none`) give that look to the card at the top of the screen instead.
+   - Black logo parts (Wealthsimple, Mercury, the Sanofi "s") use `currentColor`, so they turn white in dark mode.
+   - Logo sources: NVIDIA and HubSpot from Simple Icons, Mastercard from SVG Logos (both CC0); Wealthsimple, Mercury and Sanofi from the marks on their own websites. Only path data and fill colors were kept.
+4. **Teaching & leadership:** rows (CPSC 121 TA, UBC BizTech).
+5. **Projects:** rows with the event and any award; hovering a linked row slides in a solid pill fill.
+6. **Tech specs:** a `dl` styled like Apple's spec sheets, listing only tools named in the experience and projects.
+7. **Off the clock:** the "About me →" door button.
+8. **Footer card.**
 
 **Content** is all in constants at the top of the `<script>`:
-- `ROOM_URL`, `EMAIL`, `GITHUB`, `LINKEDIN`, `ABOUT`, `EXPERIENCE[]`, `PROJECTS[]`, `SPECS[]`.
+- `ROOM_URL`, `EMAIL`, `GITHUB`, `LINKEDIN`, `INTRO`, `ABOUT`, `WORK[]` (with `logo`, `year`, `incoming`), `TEACHING[]`, `PROJECTS[]`, `SPECS[]`, then `LOGOS{}`.
+- Add `hidden: true` to any entry to take it off the page without deleting it. The intro's "Next, I'm joining…" sentence and the status pill are built from the visible `incoming` entries.
 - `fmt()` renders `[text]` as a dashed placeholder chip.
 
 **Topo background** (the `BG` module)
@@ -111,8 +123,8 @@ The same pages were first published as claude.ai Artifacts. Those links are **pr
 
 **Accessibility:** both themes and `prefers-reduced-motion` are handled, and every control has focus states and aria labels.
 
-**Verified:** headless Chrome screenshots in both themes, with simulated pointer events, showed the orange/blue touch working inside and outside the cards, and no script errors.
-**Not yet verified:** a real mouse in Safari or Firefox, a real phone (layout and touch painting), and how the View Transitions fall back in browsers without them.
+**Verified:** headless Chrome in both themes: the touch effect inside and outside the cards, the hover look (forced with a class), the year rule at four scroll positions, no horizontal overflow at a true 390px width, and no script errors.
+**Not yet verified:** a real mouse in Safari or Firefox, a real phone (touch painting, the top-card highlight), and how the View Transitions fall back in browsers without them.
 
 ## 5. Room (`redesign/room/index.html`): how it works
 
@@ -153,43 +165,33 @@ The same pages were first published as claude.ai Artifacts. Those links are **pr
 - SSAO was offered but not built.
 - The old portfolio view in this file duplicates the new front page. The plan is to remove it and send "Back" to `../`, or merge the room into the front page.
 
-## 6. Content still to personalize
+## 6. Content
 
-**Placeholders still showing as `[brackets]`:**
-- grad year;
-- company name and internship dates;
-- TA dates and number of students;
-- coursework, clubs, awards;
-- strongest languages and stack;
-- the third project;
-- résumé link;
-- LinkedIn (not wired up yet);
-- email;
-- cat's name (in the room);
-- "Starting [2026]".
+**Filled in by Vi (December 2026):**
+- **Work:** NVIDIA (incoming SWE intern, DGXC Storage, Summer 2027, Santa Clara, CA), HubSpot (incoming SWE co-op, Winter/Spring 2027, Cambridge, MA), Wealthsimple (Platform Experience, Sept–Dec 2026, Toronto), Mastercard (Event Framework, May–Aug 2026, Vancouver), Mercury (Engineering Excellence, Jan–May 2026, Vancouver), Sanofi (Data Analyst, Sept–Dec 2025, Toronto). Her one-sentence descriptions are used as written.
+- **Teaching & leadership:** UBC CPSC 121 TA (Jan–Apr 2025) and UBC BizTech Senior Developer.
+- **Projects:** Stocker (cmd-f 2026, UBC CS Hub Award), PCB – Protect the Canadian Bird (Hack the North 2026), VibeSense (nwHacks 2026, Presage Prize Winner), LipSync (TELUS Hackathon 2026). Vi's Room is kept as a fifth project. The bike speedometer and the "[Project name]" placeholder were removed.
+- **Contact:** the public email and LinkedIn she gave are in `EMAIL` and `LINKEDIN`; GitHub is `havido`.
 
-**Example lines written by Claude, not Vi** (replace or confirm):
-- Intern: "Added integration tests and CloudWatch alarms…" and "Wrote the design doc for [feature]…"
-- TA: "Led weekly tutorials on logic, proofs and digital circuits" and "Held office hours…"
-- Tech specs: the "How I work" line.
-- "Bouldering, guitar, baking" in the About text. These came from the room's objects, not from Vi.
-- The room's object blurbs (drawing, guitar YouTube plan, bánh mì #4…): partly from her About page, partly invented.
+**Written by Claude from her entries** (confirm or replace):
+- the kicker "Software engineer · Backend and distributed systems";
+- `INTRO`: "Software engineer studying Computer Science at UBC. I've built migration tooling at Wealthsimple, event-driven microservices at Mastercard and Haskell integrations at Mercury.", followed by the generated "Next, I'm joining NVIDIA and HubSpot in 2027.";
+- the tech tags on each card and the Tech specs rows, including the "Focus" row. These only use tools named in her text;
+- `ABOUT`, built from hobbies she has named: hiking in the rain, climbing, biking, music, knitting scarves, Arduino, the cat.
 
-**Already in the repo** (confirm with Vi before using):
-- **Contact:** the current homepage (`index.html` on `main`) links an email address, `linkedin.com/in/vi-h-do`, `github.com/havido` and Instagram `vwxyz_36`.
-- **About text:** `about.html` has her own voice to reuse: "part-time coder and full-time dreamer", 8 piercings, "ate chess pieces (context not included)", the Grouse Grind, TA'ing Models of Computation, a perfect slightly overweight cat, and dreams of paragliding, glacier hiking and a YouTube music channel.
-- **Bucket list:** the current homepage, last updated July 21, 2025.
+**Still missing:**
+- the résumé PDF (the footer shows a "Résumé" placeholder; the plan is `/resume.pdf`);
+- links for the projects (repo, Devpost or demo); rows without a link show no arrow;
+- the cat's name in the room (`[Cat name]`).
+- The room page's old portfolio view still shows the old placeholder experience. It is due to be removed (section 8).
 
-**The personalization checklist sent to Vi** (waiting on her answers):
-- **Basics:** pronouns shown or not; headline; status line; location and coordinates (downtown 49.28° N, 123.12° W vs UBC 49.26° N, 123.25° W); open to Vancouver, remote or relocating; graduation month and year; intro sentence.
-- **Contact:** email, GitHub, LinkedIn, Instagram (a 4th icon or not), résumé PDF (to add as `/resume.pdf`).
-- **Experience**, newest first, per role: role, org, dates, location, 2–4 bullets with numbers, stack. Plus any other roles (co-op, research, part-time, volunteering, hackathons).
-- **Tech specs:** strongest in, also used, cloud and tools, "how I work".
-- **Projects (2–4):** name, one line, stack, link, status. Is "LED blinks, temp sensor reads" still accurate for the bike speedometer?
-- **Off the clock:** 1–2 sentences.
-- **Page details:** nav wordmark (`vi.do`, "Vi Do", or a domain she owns), tab title, link-preview description, favicon (reuse `images/favicon.png`?).
+**Vi's note on NVIDIA:** the text she pasted ended with advice to keep NVIDIA hidden until her Summer 2027 decision is final, and optionally to drop Sanofi and trim projects to Stocker and PCB. NVIDIA is **visible** for now and she hasn't decided. `hidden: true` on the entry hides it everywhere.
 
-**Rule agreed for the next pass:** any field left blank is **omitted** from the page, not shown as a placeholder.
+**Already in the repo** (for reference):
+- `about.html` has her own voice to reuse: "part-time coder and full-time dreamer", 8 piercings, "ate chess pieces (context not included)", the Grouse Grind, TA'ing Models of Computation, a perfect slightly overweight cat, and dreams of paragliding, glacier hiking and a YouTube music channel.
+- The bucket list is the current homepage, last updated July 21, 2025.
+
+**Rule:** any field left blank is omitted from the page, not shown as a placeholder.
 
 ## 7. Open decisions (ask Vi)
 
@@ -199,10 +201,11 @@ The same pages were first published as claude.ai Artifacts. Those links are **pr
 4. **Blog link:** in the top nav, or footer only?
 5. **Room flow:** should the front page's About button go straight into the room's hallway (today it opens an in-page card that links to `room/#door`), or should the room be merged into the front page?
 6. **Merging:** when should the `redesign` branch merge to `main`? It goes public on merge.
+7. **NVIDIA:** keep it visible, or hide it until the Summer 2027 decision is final?
 
 ## 8. Suggested next steps
 
-1. Get Vi's answers to section 6 and fill in the constants. Remove placeholders, and omit anything left blank.
+1. Add the résumé and project links when Vi sends them, and settle NVIDIA's visibility.
 2. Clean up the room page:
    - remove its old portfolio view;
    - make "Back" go to `../` (the new front page);
@@ -236,6 +239,10 @@ The same pages were first published as claude.ai Artifacts. Those links are **pr
   `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --use-angle=swiftshader --enable-unsafe-swiftshader --hide-scrollbars --window-size=1440,900 --virtual-time-budget=2500 --screenshot=out.png "file://$PWD/redesign/index.html"`
 - Wrap it in `perl -e 'alarm 40; exec @ARGV' …` so it can't hang.
 - To test the touch effect, dispatch `new PointerEvent('pointermove', {clientX, clientY, pointerType: 'mouse'})` on `window` from an injected script in a test copy.
+- Headless quirks:
+  - Chrome won't make a window narrower than about 500px, so test phone widths inside a 390px `<iframe>`.
+  - A screenshot taken after a scripted `scrollTo` can come out blank.
+  - Scroll events don't fire reliably in `--dump-dom` runs. To test the year rule, scroll, call `P.pick()` yourself, and read the result back through `document.title`.
 
 **Working with Vi**
 - She likes being shown a few options and picking.
