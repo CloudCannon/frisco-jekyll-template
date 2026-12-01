@@ -18,13 +18,14 @@ The portfolio stays black and white so that **the room is the first real color a
 
 | Path | What it is |
 |---|---|
-| `redesign/index.html` | **The chosen front page** ("Pro" + topo background + translucent cards + company logos), with Vi's real experience. |
+| `redesign/index.html` | **The chosen front page**: "Pro" layout, translucent cards over a **real North Shore topo map** with a summit easter egg, company logos, Vi's real experience. |
 | `redesign/room/index.html` | **The 3D room**. It also contains an older portfolio view and a hallway (see section 5). `room/#door` opens the hallway and `room/#room` opens the room. |
 | `redesign/explorations/front-options.html` | The three front-page directions Vi chose from (Keynote, Pro, Bento). Kept for reference only. |
 | `redesign/HANDOFF.md` | This file. |
+| `redesign/tools/` | Scripts that rebuild the map data: `fetch_dem.py` (elevation image) and `peaks.py` (summit list). |
 
 The same pages were first published as claude.ai Artifacts. Those links are **private** (only Vi can open them), so the repo copies point at each other instead.
-- Front page: https://claude.ai/artifact/2JpicGcmrqHp6q9Pc3oBG4 (version 5 = this file)
+- Front page: https://claude.ai/artifact/2JpicGcmrqHp6q9Pc3oBG4 (version 8 = this file)
 - Options: https://claude.ai/artifact/MVf724nrZaZJLErtzVtDz8
 - Room: https://claude.ai/artifact/SG7etE6KKjSk8LHKEZVjwy. Its version history also holds the older room styles: v1 side-scroller, v3 ink, v4 dither.
 
@@ -71,6 +72,14 @@ The same pages were first published as claude.ai Artifacts. Those links are **pr
    - the year should show the **first experience card visible on screen**, not the card crossing the middle;
    - each card should show its **company logo** on the right of the name, gray by default and in its real colors on hover, with the card slightly highlighted.
 8. Vi added HubSpot's location (Cambridge, MA).
+9. Vi asked for an easter egg: the background became the **real Vancouver North Shore topography**, and clicking a summit names it in a bottom bar (section 4). Contours were then thinned from every 50 m to every 80 m.
+10. A round of edits from Vi's notes:
+    - status "Open to New Grad SWE opportunities" and a sun/moon theme icon;
+    - nav cut to Resume, Work Experience and Projects, with a sliding pill and a mobile menu;
+    - Tech specs removed; kicker "Software Engineer"; a new intro in her words;
+    - NVIDIA and HubSpot shown as "Software Engineer Intern" with "Coming soon!"; HubSpot is "Spring 2027"; Sanofi's team is Smart Factory; countries added to every location;
+    - "Teaching & leadership" renamed "Others", laid out like the work cards, with four more extracurriculars;
+    - new "Off the clock" text. Projects now come before Others, matching the nav.
 
 ## 4. Front page (`redesign/index.html`): how it works
 
@@ -83,7 +92,11 @@ The same pages were first published as claude.ai Artifacts. Those links are **pr
 - **Type:** Geist (300–600) and Geist Mono from Google Fonts.
 
 **Sections**
-1. **Nav:** a floating glass pill with the `vi.do` wordmark, section links, an "Open to new-grad roles" status and the theme button.
+1. **Nav:** a floating glass pill.
+   - Contents: the `vi.do` wordmark; Resume, Work Experience and Projects; the status "Open to New Grad SWE opportunities" with a pulsing orange dot; a theme button (sun in light mode, moon in dark).
+   - A solid pill slides to the hovered link and otherwise rests on the section in view (`NAV`).
+   - Below 1040px the links fold into a menu button that opens a dropdown card.
+   - Resume uses `RESUME_URL`. While it is null, Resume shows as "coming soon".
 2. **Hero card:**
    - kicker, then a huge "Vi Do" whose letters sharpen in from a blur;
    - email, GitHub and LinkedIn icons beside the name, wrapping under it on narrow screens. On hover the circle fills and the caption "decodes" into the handle. The email icon **copies** the address; it does not use a `mailto:` link.
@@ -93,19 +106,22 @@ The same pages were first published as claude.ai Artifacts. Those links are **pr
    - Each card shows its company logo (`LOGOS{}`, inline SVG) on the right of the name row. Logos are grayscale at 42% opacity. Hovering a card brightens and lifts it (`--card-hi`, `--card-shadow-hi`) and shows the logo in its real colors. Touch screens (`hover: none`) give that look to the card at the top of the screen instead.
    - Black logo parts (Wealthsimple, Mercury, the Sanofi "s") use `currentColor`, so they turn white in dark mode.
    - Logo sources: NVIDIA and HubSpot from Simple Icons, Mastercard from SVG Logos (both CC0); Wealthsimple, Mercury and Sanofi from the marks on their own websites. Only path data and fill colors were kept.
-4. **Teaching & leadership:** rows (CPSC 121 TA, UBC BizTech).
-5. **Projects:** rows with the event and any award; hovering a linked row slides in a solid pill fill.
-6. **Tech specs:** a `dl` styled like Apple's spec sheets, listing only tools named in the experience and projects.
-7. **Off the clock:** the "About me →" door button.
-8. **Footer card.**
+4. **Projects:** rows with the event and any award; hovering a linked row slides in a solid pill fill.
+5. **Others:** teaching, leadership and clubs. Each row reads like a work card (dates and location, organization, role), with any description on the right.
+6. **Off the clock:** the "About me →" door button.
+7. **Footer card:** links, "Best viewed on a laptop" and the map credit.
 
 **Content** is all in constants at the top of the `<script>`:
-- `ROOM_URL`, `EMAIL`, `GITHUB`, `LINKEDIN`, `INTRO`, `ABOUT`, `WORK[]` (with `logo`, `year`, `incoming`), `TEACHING[]`, `PROJECTS[]`, `SPECS[]`, then `LOGOS{}`.
-- Add `hidden: true` to any entry to take it off the page without deleting it. The intro's "Next, I'm joining…" sentence and the status pill are built from the visible `incoming` entries.
+- `ROOM_URL`, `EMAIL`, `GITHUB`, `LINKEDIN`, `RESUME_URL`, `STATUS`, `INTRO`, `OPEN_TO`, `ABOUT`, `WORK[]` (with `logo`, `year`, `incoming`), `OTHERS[]`, `PROJECTS[]`; further down, `LOGOS{}` and `PEAKS`.
+- Add `hidden: true` to any entry to take it off the page without deleting it. The intro's "Next, I’ll be interning at…" sentence is built from the visible `incoming` entries.
 - `fmt()` renders `[text]` as a dashed placeholder chip.
 
 **Topo background** (the `BG` module)
-- The terrain is seeded Perlin fBm. Contours come from marching squares on an 8px grid, at an interval of 0.06, and every 5th line is a heavier index contour.
+- The terrain is the **real Vancouver North Shore**. `DEM` holds a 384×240 elevation grid as an 8-bit grayscale PNG data URI (about 43 KB).
+  - It covers 123.30–122.86° W and 49.29–49.47° N, from Mapzen Terrain Tiles.
+  - It is smoothed with a 3×3 blur on load and fitted to the screen like `background-size: cover`, centered on Grouse Mountain (`fit`, `locate`, `project`).
+  - `redesign/tools/fetch_dem.py` rebuilds it.
+- Contours come from marching squares on an 8px grid, every 80 m, with every 5th (400 m) drawn heavier as an index contour. The sea floor is clamped to -10 m, so the 0 m line is the coastline.
 - The contours are stroked twice, into a base canvas (`--pat`, shown at `--pat-a` opacity) and a hidden "hot" canvas (`--hot`, thicker lines).
 - A half-resolution mask is drawn each frame from:
   - a soft brush at the cursor (radius 120px; 90px on touch);
@@ -117,6 +133,17 @@ The same pages were first published as claude.ai Artifacts. Those links are **pr
 - Theme changes recolor the existing canvases with `source-in` fills rather than redrawing them.
 - The canvas is fixed behind `main` (`z-index: 0`; `main` is `position: relative`), with DPR capped at 1.5.
 
+**Easter egg** (the `EG` module, the bottom bar and the `#eg-pin` marker)
+- A slim bar is fixed to the bottom of the screen.
+- **Right side:** the coordinates and elevation of the last click. Any click that isn't on a link or button counts, including clicks on cards, since the map runs under them.
+- **Summits:** `PEAKS` lists 95 named summits from OpenStreetMap (`redesign/tools/peaks.py`). A click within 22px of one (34px on touch screens):
+  - shows its name next to the coordinates, decoding letter by letter;
+  - snaps the coordinates to the summit's official position and height;
+  - drops an orange ▲ pin on the map.
+- **Left side:** once the visitor reaches the bottom of the page, it shows "These lines are the real Vancouver North Shore mountains. Can you find a summit?" After the first find it becomes a counter ("3 of 95 summits found"). On phones it says "Best viewed on a laptop" until then.
+- **Accuracy:** elevation away from summits is approximate, since a grid cell is about 90 m.
+- **Mobile:** works by tapping, but on phones the cards cover almost the full width. A "map mode" button that fades the cards is the suggested next step (section 8).
+
 **Transitions**
 - **Theme:** the View Transitions API, with a circle wiping out from the button.
 - **About me:** a black veil, then a glowing line, then the "door" clip-path opens onto a gradient card in the room's colors. The card links to `room/#door`.
@@ -124,7 +151,8 @@ The same pages were first published as claude.ai Artifacts. Those links are **pr
 **Accessibility:** both themes and `prefers-reduced-motion` are handled, and every control has focus states and aria labels.
 
 **Verified:** headless Chrome in both themes: the touch effect inside and outside the cards, the hover look (forced with a class), the year rule at four scroll positions, no horizontal overflow at a true 390px width, and no script errors.
-**Not yet verified:** a real mouse in Safari or Firefox, a real phone (touch painting, the top-card highlight), and how the View Transitions fall back in browsers without them.
+**Also verified:** simulated clicks name Grouse and Mount Seymour and snap to their heights; water names no summit; the hint and the summit counter appear at the bottom; the nav, menu and both theme icons render at desktop width and a 390px phone width.
+**Not yet verified:** a real mouse in Safari or Firefox, a real phone (touch painting, the top-card highlight, the menu), and how the View Transitions fall back in browsers without them.
 
 ## 5. Room (`redesign/room/index.html`): how it works
 
@@ -167,28 +195,44 @@ The same pages were first published as claude.ai Artifacts. Those links are **pr
 
 ## 6. Content
 
-**Filled in by Vi (December 2026):**
-- **Work:** NVIDIA (incoming SWE intern, DGXC Storage, Summer 2027, Santa Clara, CA), HubSpot (incoming SWE co-op, Winter/Spring 2027, Cambridge, MA), Wealthsimple (Platform Experience, Sept–Dec 2026, Toronto), Mastercard (Event Framework, May–Aug 2026, Vancouver), Mercury (Engineering Excellence, Jan–May 2026, Vancouver), Sanofi (Data Analyst, Sept–Dec 2025, Toronto). Her one-sentence descriptions are used as written.
-- **Teaching & leadership:** UBC CPSC 121 TA (Jan–Apr 2025) and UBC BizTech Senior Developer.
-- **Projects:** Stocker (cmd-f 2026, UBC CS Hub Award), PCB – Protect the Canadian Bird (Hack the North 2026), VibeSense (nwHacks 2026, Presage Prize Winner), LipSync (TELUS Hackathon 2026). Vi's Room is kept as a fifth project. The bike speedometer and the "[Project name]" placeholder were removed.
-- **Contact:** the public email and LinkedIn she gave are in `EMAIL` and `LINKEDIN`; GitHub is `havido`.
+**From Vi (December 2026):**
+- **Work:**
+  - NVIDIA: Software Engineer Intern, DGXC Storage, Summer 2027, Santa Clara, CA, United States. Shows "Coming soon!".
+  - HubSpot: Software Engineer Intern, Spring 2027, Cambridge, MA, United States. Shows "Coming soon!".
+  - Wealthsimple: Platform Experience, Sept–Dec 2026, Toronto.
+  - Mastercard: Event Framework, May–Aug 2026, Vancouver.
+  - Mercury: Engineering Excellence, Jan–May 2026, Vancouver.
+  - Sanofi: Data Analyst Intern, Smart Factory, Sept–Dec 2025, Toronto.
+  - Her one-sentence descriptions are used as written.
+- **Others** (newest first):
+  - UBC BizTech, Senior Developer (no dates given);
+  - UBC Computer Science Student Society, Internal Officer & Volunteering Officer (Sept 2024 – Apr 2026);
+  - UBC Arts Undergraduate Society, Web Developer (Jul – Dec 2025);
+  - UBC, Undergraduate Teaching Assistant (Jul 2024 – Apr 2025; CPSC 121 is named in the description);
+  - UBC Vietnamese Student Association, Event Coordinator (Aug 2023 – Jan 2024);
+  - Norwood Morialta High School, International Committee Leader (Jan – Nov 2021).
+- **Projects:** Stocker (cmd-f 2026, UBC CS Hub Award), PCB – Protect the Canadian Bird (Hack the North 2026), VibeSense (nwHacks 2026, Presage Prize Winner), LipSync (TELUS Hackathon 2026), plus Vi's Room.
+- **Her wording:** the intro, the "open to Entry Level SWE opportunities" line, the status, the kicker and "Off the clock". She graduates in **December 2027**.
+- **Contact:** public email and LinkedIn in `EMAIL` and `LINKEDIN`; GitHub is `havido`.
 
-**Written by Claude from her entries** (confirm or replace):
-- the kicker "Software engineer · Backend and distributed systems";
-- `INTRO`: "Software engineer studying Computer Science at UBC. I've built migration tooling at Wealthsimple, event-driven microservices at Mastercard and Haskell integrations at Mercury.", followed by the generated "Next, I'm joining NVIDIA and HubSpot in 2027.";
-- the tech tags on each card and the Tech specs rows, including the "Focus" row. These only use tools named in her text;
-- `ABOUT`, built from hobbies she has named: hiking in the rain, climbing, biking, music, knitting scarves, Arduino, the cat.
+**Filled in by Claude** (confirm or replace):
+- the "passionate about …" phrase in `INTRO`: "reliable backend and distributed systems and the developer tooling around them";
+- Norwood Morialta High School's location, "Adelaide, SA, Australia";
+- the tech tags on each work card (only tools named in her text).
 
 **Still missing:**
-- the résumé PDF (the footer shows a "Résumé" placeholder; the plan is `/resume.pdf`);
-- links for the projects (repo, Devpost or demo); rows without a link show no arrow;
-- the cat's name in the room (`[Cat name]`).
-- The room page's old portfolio view still shows the old placeholder experience. It is due to be removed (section 8).
+- the résumé PDF (`RESUME_URL` is null; the plan is `resume.pdf` next to the page);
+- descriptions for the newer Others entries (rows without one leave the right side empty);
+- links for the projects;
+- the cat's name in the room.
+- The room page's old portfolio view still shows old placeholder content. It is due to be removed (section 8).
 
-**Vi's note on NVIDIA:** the text she pasted ended with advice to keep NVIDIA hidden until her Summer 2027 decision is final, and optionally to drop Sanofi and trim projects to Stocker and PCB. NVIDIA is **visible** for now and she hasn't decided. `hidden: true` on the entry hides it everywhere.
+**Advice given:** don't list declined or withdrawn offers (Notion, Tenstorrent, CIBC) under Work Experience. Recruiters read that section as roles held, and the visa reason doesn't belong on a public page. Accepted incoming roles are fine.
+
+**NVIDIA:** Vi's earlier paste suggested hiding NVIDIA until her Summer 2027 decision is final. It is still visible; `hidden: true` on the entry hides it everywhere.
 
 **Already in the repo** (for reference):
-- `about.html` has her own voice to reuse: "part-time coder and full-time dreamer", 8 piercings, "ate chess pieces (context not included)", the Grouse Grind, TA'ing Models of Computation, a perfect slightly overweight cat, and dreams of paragliding, glacier hiking and a YouTube music channel.
+- `about.html` has more of her own voice: "part-time coder and full-time dreamer", 8 piercings, "ate chess pieces (context not included)", the Grouse Grind, TA'ing Models of Computation, a perfect slightly overweight cat, and dreams of paragliding, glacier hiking and a YouTube music channel.
 - The bucket list is the current homepage, last updated July 21, 2025.
 
 **Rule:** any field left blank is omitted from the page, not shown as a placeholder.
@@ -214,6 +258,7 @@ The same pages were first published as claude.ai Artifacts. Those links are **pr
 4. Test on a real phone and in Safari/Firefox (touch painting, sticky odometer, View Transitions fallback).
 5. Once Vi approves, wire it into the site: homepage swap, bucket list move, nav links. Then merge.
 6. Room quality, if wanted: real glTF models, SSAO, baked lighting.
+7. Mobile easter egg: a "map mode" button in the bottom bar that fades the cards away so the full map can be tapped (suggested; Vi hasn't decided).
 
 ## 9. Working agreements for the next agent
 
@@ -243,6 +288,8 @@ The same pages were first published as claude.ai Artifacts. Those links are **pr
   - Chrome won't make a window narrower than about 500px, so test phone widths inside a 390px `<iframe>`.
   - A screenshot taken after a scripted `scrollTo` can come out blank.
   - Scroll events don't fire reliably in `--dump-dom` runs. To test the year rule, scroll, call `P.pick()` yourself, and read the result back through `document.title`.
+  - To test the easter egg, wait for `BG.ready`, then dispatch a `click` at `BG.project(lon, lat)` and read `#eg-peak[data-name]`.
+- **Map data:** run `python3 redesign/tools/fetch_dem.py` and `python3 redesign/tools/peaks.py`, then paste their outputs into `DEM.png` and `PEAKS`. Downloads go to a temp folder, not the repo.
 
 **Working with Vi**
 - She likes being shown a few options and picking.
