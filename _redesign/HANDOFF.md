@@ -89,6 +89,7 @@ The pages were first published as claude.ai Artifacts. Those links are **private
 20. **Launch:** Vi's last edits to the 2025 site were committed (`d0e1ea1`), the 2025 site was frozen into `/2025/`, and the redesign moved to the root.
 21. **The room is on hold.** Vi isn't satisfied with it yet, so `ROOM_READY = false`: the About me button, and any link into the room, shows a "Coming soon!" bubble instead of opening it. `room/` is still deployed but nothing links to it. Set `ROOM_READY = true` to bring it back.
 22. **Tab title and icon.** The tab title is "Vi Do", and the tab icon is an orange mountain range (two rugged ridges with snowy summits), inlined in `<head>` as an SVG with a 32px PNG fallback for browsers without SVG tab icons. Vi tried green as the page accent too, but kept orange.
+23. **Phone type scale.** At 390px the desktop sizes read too big (the intro filled the first screen, a work description filled a whole screen). Below 640px the intro is 17px, work descriptions 16px, card titles 24px, section titles 30px, project titles 21px and trail text 14–17px; the page is about 14% shorter on a phone. Below 760px the pinned year strip is solid with a blur, so text no longer shows through it.
 
 ## 4. Front page (`index.html`): how it works
 

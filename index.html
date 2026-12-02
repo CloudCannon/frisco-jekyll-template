@@ -337,6 +337,30 @@ a.p-row:hover .p-tags b, a.p-row:focus-visible .p-tags b { color: inherit; }   /
   .eg-right { margin-left: 0 !important; gap: 10px; flex-wrap: wrap; }
 }
 
+/* ---------- phones: a smaller type scale (desktop sizes read too big at 390px), and a solid pinned year strip ---------- */
+@media (max-width: 640px) {
+  .p-lede { font-size: 17px; line-height: 1.45; margin-top: 28px; }
+  .p-entry { padding: 22px; }
+  .p-entry h3 { font-size: 24px; }
+  .p-org { font-size: 17px; margin: 6px 0 16px; }
+  .p-sum, .p-entry ul { font-size: 16px; line-height: 1.5; }
+  .p-h2 { font-size: 30px; margin-bottom: 24px; }
+  .inv-title { font-size: 26px; }
+  .inv-c-trail h3 { font-size: 17px; }
+  .inv-role { font-size: 15px; }
+  .inv-text { font-size: 14px; }
+  .p-row { padding: 20px 16px; margin-inline: -16px; }
+  .p-row h3 { font-size: 21px; }
+  .p-row p { font-size: 15px; }
+  .p-arrow { font-size: 22px; }
+  .p-about p { font-size: 17px; }
+  .p-door { min-height: 54px; padding: 0 26px; font-size: 17px; }
+  .p-menu a { font-size: 22px; padding: 14px 16px; }
+}
+@media (max-width: 760px) {
+  .p-year { background: var(--card-hi); -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%); }   /* text scrolling under it stays hidden */
+}
+
 /* ---------- time machine: bottom right, above the bar, once the visitor reaches the bottom ----------
    A pill with a year. Hover rolls the year back to the newest older version; with one older version a click goes there,
    with several a click opens a list, and pointing at a version rolls the year to it. */
