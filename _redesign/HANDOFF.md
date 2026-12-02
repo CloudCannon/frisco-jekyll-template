@@ -88,7 +88,7 @@ The pages were first published as claude.ai Artifacts. Those links are **private
 19. **Time machine:** inspired by brittanychiang.com's "Click to time travel". I offered three designs (a clock with a list, a pixel hourglass, a rolling year); **Vi picked the rolling year** and asked how it handles several versions (section 4).
 20. **Launch:** Vi's last edits to the 2025 site were committed (`d0e1ea1`), the 2025 site was frozen into `/2025/`, and the redesign moved to the root.
 21. **The room is on hold.** Vi isn't satisfied with it yet, so `ROOM_READY = false`: the About me button, and any link into the room, shows a "Coming soon!" bubble instead of opening it. `room/` is still deployed but nothing links to it. Set `ROOM_READY = true` to bring it back.
-22. **Tab title and icon.** The tab title is "Vi Do", and the tab icon is a green mountain (two peaks and a snow cap), inlined in `<head>` as an SVG with a 32px PNG fallback for browsers without SVG tab icons. Vi tried green as the page accent too, but kept orange.
+22. **Tab title and icon.** The tab title is "Vi Do", and the tab icon is an orange mountain range (two rugged ridges with snowy summits), inlined in `<head>` as an SVG with a 32px PNG fallback for browsers without SVG tab icons. Vi tried green as the page accent too, but kept orange.
 
 ## 4. Front page (`index.html`): how it works
 
@@ -98,7 +98,7 @@ The pages were first published as claude.ai Artifacts. Those links are **private
   - Dark: `--bg #000`, cards `rgba(22,22,24,.72)`.
   - The touch color `--hot` is `#ff6a13` (orange) in both themes. The status dot, `::selection`, the trail markers on hover and the map's summit pin also use it. Nothing else is colored except logos on hover.
 - **Type:** Geist (300–600) and Geist Mono from Google Fonts.
-- **Tab:** title "Vi Do"; a green mountain icon inlined in `<head>` (SVG, plus a 32px PNG fallback).
+- **Tab:** title "Vi Do"; an orange mountain-range icon inlined in `<head>` (SVG, plus a 32px PNG fallback).
 
 **Sections**
 1. **Nav:** a floating glass pill.
