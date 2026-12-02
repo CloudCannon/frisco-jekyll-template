@@ -87,6 +87,7 @@ The pages were first published as claude.ai Artifacts. Those links are **private
 18. **Projects:** Stocker, VibeSense ("Best Use of Presage"), ReMakeIt! (2nd place), PCB (Devpost link), LipSync, "Birthday game for boyfriend" (private, no link), Virtual Cookbook. Vi's Room is hidden for now.
 19. **Time machine:** inspired by brittanychiang.com's "Click to time travel". I offered three designs (a clock with a list, a pixel hourglass, a rolling year); **Vi picked the rolling year** and asked how it handles several versions (section 4).
 20. **Launch:** Vi's last edits to the 2025 site were committed (`d0e1ea1`), the 2025 site was frozen into `/2025/`, and the redesign moved to the root.
+21. **The room is on hold.** Vi isn't satisfied with it yet, so `ROOM_READY = false`: the About me button, and any link into the room, shows a "Coming soon!" bubble instead of opening it. `room/` is still deployed but nothing links to it. Set `ROOM_READY = true` to bring it back.
 
 ## 4. Front page (`index.html`): how it works
 
@@ -114,12 +115,12 @@ The pages were first published as claude.ai Artifacts. Those links are **private
    - Logo sources: NVIDIA and HubSpot from Simple Icons, Mastercard from SVG Logos (both CC0); Wealthsimple, Mercury and Sanofi from their own websites; UBC's crest from Wikimedia Commons (public domain). Only path data and fill colors were kept.
 4. **Other involvements** (`renderOthers()`): a card with the title and the date range on the left, and the trail on the right. Each stop shows dates, organization, role and a short description.
 5. **Projects:** rows with the event and any award; hovering a linked row slides in a solid fill and shows ↗.
-6. **Off the clock:** the "About me →" door button.
+6. **Off the clock:** the "About me →" door button. While `ROOM_READY` is false it shows a "Coming soon!" bubble (`soon()`) instead of opening the door.
 7. **Footer card:** links (GitHub, LinkedIn, Résumé, email), "Best viewed on a laptop" and the map credit.
 8. **Time machine** (`TM`, `VERSIONS`): see below.
 
 **Content** is all in constants at the top of the `<script>`:
-- `ROOM_URL`, `EMAIL`, `GITHUB`, `LINKEDIN`, `RESUME_URL`, `STATUS`, `INTRO[]`, `OPEN_TO`, `ABOUT`, `WORK[]` (with `logo`, `year`, `incoming`), `OTHERS[]`, `PROJECTS[]`; further down, `LOGOS{}`, `VERSIONS[]` and `PEAKS`.
+- `ROOM_URL`, `ROOM_READY`, `EMAIL`, `GITHUB`, `LINKEDIN`, `RESUME_URL`, `STATUS`, `INTRO[]`, `OPEN_TO`, `ABOUT`, `WORK[]` (with `logo`, `year`, `incoming`), `OTHERS[]`, `PROJECTS[]`; further down, `LOGOS{}`, `VERSIONS[]` and `PEAKS`.
 - Add `hidden: true` to any entry to take it off the page without deleting it (Vi's Room is hidden this way).
 - `fmt()` renders `[text]` as a dashed placeholder chip.
 
@@ -197,7 +198,7 @@ The pages were first published as claude.ai Artifacts. Those links are **private
 
 ## 7. Open decisions (ask Vi)
 
-1. **Room without a hash:** `/room/` shows the old placeholder portfolio. Remove that view and open the hallway by default?
+1. **The room:** on hold (`ROOM_READY = false`) until Vi is happy with it. Before turning it back on, decide what `/room/` with no hash should show; today it's the old placeholder portfolio.
 2. **Old pages:** `/about/` and `/blog/` are still live from the Jekyll source but unlinked. The blog link returns when the blog is ready. The bucket list now lives only in `/2025/`.
 3. **NVIDIA:** keep it visible, or hide it until the Summer 2027 decision is final?
 4. **Mobile map mode** for the easter egg: build it or not?

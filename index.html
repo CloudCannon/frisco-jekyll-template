@@ -365,6 +365,13 @@ a.p-row:hover .p-tags b, a.p-row:focus-visible .p-tags b { color: inherit; }   /
 .tm-row .tm-mono { color: var(--fg-2); }
 .tm-row:hover, .tm-row:focus-visible { background: var(--hover); }
 
+/* ---------- "Coming soon!": a bubble above whatever was clicked, while the room isn't ready ---------- */
+.soon { position: fixed; left: 0; top: 0; z-index: 60; padding: 11px 18px; border-radius: 999px; background: var(--fg); color: var(--bg);
+  font: 500 15px/1 var(--f-geist); letter-spacing: -.01em; white-space: nowrap; box-shadow: var(--card-shadow-hi); pointer-events: none;
+  opacity: 0; transform: translate(-50%, calc(-100% - 8px)) scale(.92); transition: opacity .25s, transform .4s var(--ease); }
+.soon.on { opacity: 1; transform: translate(-50%, calc(-100% - 14px)); }
+.soon::after { content: ""; position: absolute; left: 50%; bottom: -4px; width: 10px; height: 10px; margin-left: -5px; border-radius: 2px; background: inherit; transform: rotate(45deg); }
+
 /* ---------- the room behind the About button ---------- */
 .portal-black { position: fixed; inset: 0; z-index: 99; background: var(--black); opacity: 0; }
 .portal {
@@ -499,6 +506,7 @@ a.p-row:hover .p-tags b, a.p-row:focus-visible .p-tags b { color: inherit; }   /
    Add hidden: true to any entry to take it off the page without deleting it.
    [Brackets] show as placeholders. */
 const ROOM_URL = 'room/#door';
+const ROOM_READY = false;   // the room isn't finished: About me (and any link into the room) says "Coming soon!"; true opens it again
 const EMAIL = 'vido.6123@gmail.com';
 const GITHUB = 'https://github.com/havido';
 const LINKEDIN = 'https://www.linkedin.com/in/vi-h-do/';
@@ -1123,7 +1131,25 @@ function closePortal() {
   });
 }
 $('#portal-back').addEventListener('click', closePortal);
-document.addEventListener('click', e => { const b = e.target.closest('[data-portal]'); if (b) openPortal(b); });
+const soonEl = Object.assign(document.createElement('div'), { className: 'soon' });
+soonEl.setAttribute('role', 'status');
+document.body.appendChild(soonEl);
+let soonT = 0;
+function soon(el) {
+  const r = el.getBoundingClientRect();
+  soonEl.textContent = 'Coming soon!';
+  soonEl.style.left = `${Math.min(Math.max(r.left + r.width / 2, 80), innerWidth - 80)}px`;
+  soonEl.style.top = `${r.top}px`;
+  soonEl.classList.remove('on'); void soonEl.offsetWidth; soonEl.classList.add('on');
+  clearTimeout(soonT); soonT = setTimeout(() => soonEl.classList.remove('on'), 1800);
+}
+addEventListener('scroll', () => soonEl.classList.remove('on'), { passive: true });
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-portal]');
+  if (b) { if (ROOM_READY) openPortal(b); else soon(b); return; }
+  const a = !ROOM_READY && e.target.closest(`a[href="${ROOM_URL}"]`);   // any other link into the room
+  if (a) { e.preventDefault(); soon(a); }
+});
 
 /* ---------- theme: a circle wipes out from the button ---------- */
 const themeBtn = $('#theme');
