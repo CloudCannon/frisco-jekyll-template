@@ -1,4 +1,4 @@
-"""Rebuild PEAKS for redesign/index.html: named summits in the map area from OpenStreetMap (Overpass API).
+"""Rebuild PEAKS for index.html: named summits in the map area from OpenStreetMap (Overpass API).
 
 Usage: python3 peaks.py [output_dir]            (default: a folder in the system temp dir)
 Writes peaks.json and peaks.js (the [name, lat, lon, elevation] array to paste as PEAKS).

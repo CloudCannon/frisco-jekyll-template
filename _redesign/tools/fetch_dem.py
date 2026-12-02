@@ -1,4 +1,4 @@
-"""Rebuild the North Shore elevation image used by redesign/index.html (the DEM.png data URI).
+"""Rebuild the North Shore elevation image used by index.html (the DEM.png data URI).
 
 Usage: python3 fetch_dem.py [output_dir]        (default: a folder in the system temp dir)
 Downloads AWS Terrain Tiles (Terrarium encoding, zoom 12, https://registry.opendata.aws/terrain-tiles/),
