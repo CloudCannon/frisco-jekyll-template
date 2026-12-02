@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400..500&display=swap">
 <style>
-/* Layout: translucent cards floating over a topographic map. The map turns green under the cursor (in both
+/* Layout: translucent cards floating over a topographic map. The map turns orange under the cursor (in both
    themes); inside a card it shows through faintly, so the words stay readable.
    The only other color is the room behind the About button. */
 :root {
@@ -22,7 +22,7 @@
   --ph: rgba(0, 0, 0, .06);
   --hover: rgba(0, 0, 0, .05);
   --black: #000000;
-  --hot: #16a34a;                     /* the touch color: green (a lighter green in dark mode) */
+  --hot: #ff6a13;                     /* the touch color */
   --pat: #1d1d1f;                     /* contour ink, drawn at --pat-a */
   --pat-a: .17;
   /* the room: the same in both themes */
@@ -38,7 +38,7 @@
     --card-shadow: 0 24px 60px -28px rgba(0, 0, 0, .9);
     --card-hi: rgba(38, 38, 42, .9); --card-shadow-hi: 0 30px 70px -30px rgba(0, 0, 0, 1);
     --fg: #f5f5f7; --fg-2: #a1a1a6; --line: rgba(255, 255, 255, .12); --ph: rgba(255, 255, 255, .1); --hover: rgba(255, 255, 255, .08);
-    --hot: #22c55e;
+    --hot: #ff6a13;                   /* orange in both themes */
     --pat: #f5f5f7; --pat-a: .2;
     color-scheme: dark;
   }
@@ -48,7 +48,7 @@
   --card-shadow: 0 24px 60px -28px rgba(0, 0, 0, .9);
   --card-hi: rgba(38, 38, 42, .9); --card-shadow-hi: 0 30px 70px -30px rgba(0, 0, 0, 1);
   --fg: #f5f5f7; --fg-2: #a1a1a6; --line: rgba(255, 255, 255, .12); --ph: rgba(255, 255, 255, .1); --hover: rgba(255, 255, 255, .08);
-  --hot: #22c55e;
+  --hot: #ff6a13;
   --pat: #f5f5f7; --pat-a: .2;
   color-scheme: dark;
 }
@@ -249,7 +249,7 @@ main { position: relative; }
 .p-h2 { font: 500 clamp(36px, 4.6vw, 58px)/1.02 var(--f-geist); letter-spacing: -.045em; margin: 0 0 36px; }
 .p-row p.p-tags, .p-row p.p-meta { font: 400 11px/1.5 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-2); }
 
-/* ---------- Other involvements: short entries on a dashed trail, one marker per role; the marker lights up green on hover ---------- */
+/* ---------- Other involvements: short entries on a dashed trail, one marker per role; the marker lights up orange on hover ---------- */
 .inv-title { font: 500 clamp(28px, 3vw, 40px)/1.05 var(--f-geist); letter-spacing: -.04em; margin: 0; }
 .inv-sum, .inv-when { font: 400 11px/1.5 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-2); margin: 0; }
 .inv-sum { margin-top: 14px; }

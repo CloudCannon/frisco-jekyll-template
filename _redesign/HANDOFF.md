@@ -72,7 +72,7 @@ The pages were first published as claude.ai Artifacts. Those links are **private
    - A frosted blur was tried and rejected. It erased the effect inside cards, because a thin line blurred by 12px all but disappears.
    - With plain translucency, lit lines show through at about a fifth of their strength and the text stays readable.
 5. Vi sent her real experience, teaching and projects, plus her public email and LinkedIn. They replaced every placeholder.
-6. Vi asked for **orange in dark mode too**, so `--hot` was `#ff6a13` in both themes (later changed to green, item 22).
+6. Vi asked for **orange in dark mode too**, so `--hot` is `#ff6a13` in both themes.
 7. Experience cards: the year shows the **first card visible on screen**; each card shows its **company logo**, gray by default and in its real colors on hover, with the card highlighted.
 8. Easter egg: the background became the **real Vancouver North Shore topography**, and clicking a summit names it in a bottom bar (section 4). Contours were thinned from every 50 m to every 80 m.
 9. A round of edits from Vi's notes: status "Open to New Grad SWE opportunities", sun/moon theme icon, nav with a sliding pill and a phone menu, Tech specs removed, kicker "Software Engineer", NVIDIA/HubSpot as incoming with "Coming soon!", countries on every location.
@@ -81,14 +81,14 @@ The pages were first published as claude.ai Artifacts. Those links are **private
 12. **Hero:** a four-line intro in Vi's words. The third line, "Next, I'll be interning at NVIDIA and HubSpot in 2027.", is built from the incoming roles. Coordinates were removed; the location is **Toronto, ON, Canada** with a live Toronto clock (EST/EDT).
 13. **Section order:** Work Experience, Other involvements, Projects, Off the clock. The nav gained **"A cooler version"**, which scrolls to Off the clock. The nav pill keeps Work Experience lit through Other involvements, grows in and out at the top, and slides between links with no gaps.
 14. **Teaching Assistant** moved into Work Experience as its own card, with the **UBC crest** (public domain, Wikimedia Commons) as a white crest on a **UBC Blue (#002145)** tile. All logos were made 25% bigger (a 55×35 box).
-15. **Other involvements:** Vi wanted less explanation and smaller entries. I offered three layouts (tiles, ledger, trail); **she picked the trail**: a dashed line with a marker per role that lights up in the accent color on hover, the title sticky beside it, and the date range under the title. Descriptions are short (about 10 words), past tense. She added more roles: high school and summer volunteering in Ho Chi Minh City, UBCO, restaurant and boba jobs, and English teaching.
+15. **Other involvements:** Vi wanted less explanation and smaller entries. I offered three layouts (tiles, ledger, trail); **she picked the trail**: a dashed line with a marker per role that turns orange on hover, the title sticky beside it, and the date range under the title. Descriptions are short (about 10 words), past tense. She added more roles: high school and summer volunteering in Ho Chi Minh City, UBCO, restaurant and boba jobs, and English teaching.
 16. **Footer:** the Blog link was removed (the blog isn't ready). The map line reads "The map behind this page is the real Vancouver North Shore." The Mapzen and OpenStreetMap credits stay, because OSM's licence requires attribution.
 17. **Small fixes:** the About me button's fill sweeps in from the left like the project rows; a project's award no longer disappears on hover (it was drawn in the same color as the hover fill).
 18. **Projects:** Stocker, VibeSense ("Best Use of Presage"), ReMakeIt! (2nd place), PCB (Devpost link), LipSync, "Birthday game for boyfriend" (private, no link), Virtual Cookbook. Vi's Room is hidden for now.
 19. **Time machine:** inspired by brittanychiang.com's "Click to time travel". I offered three designs (a clock with a list, a pixel hourglass, a rolling year); **Vi picked the rolling year** and asked how it handles several versions (section 4).
 20. **Launch:** Vi's last edits to the 2025 site were committed (`d0e1ea1`), the 2025 site was frozen into `/2025/`, and the redesign moved to the root.
 21. **The room is on hold.** Vi isn't satisfied with it yet, so `ROOM_READY = false`: the About me button, and any link into the room, shows a "Coming soon!" bubble instead of opening it. `room/` is still deployed but nothing links to it. Set `ROOM_READY = true` to bring it back.
-22. **Green, a tab icon and a title.** Vi prefers green to orange on this page (the room keeps its own colors), so `--hot` is `#16a34a` in light mode and the brighter `#22c55e` in dark mode, where it has to read on black. The tab title is "Vi Do", and the tab icon is a green mountain (two peaks and a snow cap), inlined in `<head>` as an SVG with a 32px PNG fallback for browsers without SVG tab icons.
+22. **Tab title and icon.** The tab title is "Vi Do", and the tab icon is a green mountain (two peaks and a snow cap), inlined in `<head>` as an SVG with a 32px PNG fallback for browsers without SVG tab icons. Vi tried green as the page accent too, but kept orange.
 
 ## 4. Front page (`index.html`): how it works
 
@@ -96,13 +96,13 @@ The pages were first published as claude.ai Artifacts. Those links are **private
 - **Colors** are CSS tokens on `:root`, with dark values in both `@media (prefers-color-scheme: dark)` and `:root[data-theme="dark"]`.
   - Light: `--bg #f5f5f7`, `--fg #1d1d1f`, cards `rgba(255,255,255,.78)`.
   - Dark: `--bg #000`, cards `rgba(22,22,24,.72)`.
-  - The accent `--hot` is green: `#16a34a` in light mode, `#22c55e` in dark. The lit contours, the status dot, `::selection`, the trail markers on hover and the map's summit pin use it. Nothing else is colored except logos on hover.
-- **Tab:** title "Vi Do"; a green mountain icon inlined in `<head>` (SVG, plus a 32px PNG fallback).
+  - The touch color `--hot` is `#ff6a13` (orange) in both themes. The status dot, `::selection`, the trail markers on hover and the map's summit pin also use it. Nothing else is colored except logos on hover.
 - **Type:** Geist (300–600) and Geist Mono from Google Fonts.
+- **Tab:** title "Vi Do"; a green mountain icon inlined in `<head>` (SVG, plus a 32px PNG fallback).
 
 **Sections**
 1. **Nav:** a floating glass pill.
-   - Contents: the `vi.do` wordmark; Resume, Work Experience, Projects and A cooler version; the status with a pulsing green dot; a theme button (sun in light mode, moon in dark).
+   - Contents: the `vi.do` wordmark; Resume, Work Experience, Projects and A cooler version; the status with a pulsing orange dot; a theme button (sun in light mode, moon in dark).
    - A solid pill slides to the hovered link and otherwise rests on the section in view (`NAV`). A link stays lit from the top of its section until the next linked section starts, so Work Experience covers Other involvements; at the very bottom the last visible section wins.
    - Below 1040px the links fold into a menu button that opens a dropdown card.
 2. **Hero card:**
@@ -144,7 +144,7 @@ The pages were first published as claude.ai Artifacts. Those links are **private
 
 **Easter egg** (the `EG` module, the bottom bar and the `#eg-pin` marker)
 - A slim bar is fixed to the bottom of the screen. **Right side:** the coordinates and elevation of the last click (any click that isn't on a link or button).
-- **Summits:** `PEAKS` lists 95 named summits from OpenStreetMap (`_redesign/tools/peaks.py`). A click within 22px of one (34px on touch screens) shows its name, snaps the coordinates to its official position and height, and drops a green ▲ pin.
+- **Summits:** `PEAKS` lists 95 named summits from OpenStreetMap (`_redesign/tools/peaks.py`). A click within 22px of one (34px on touch screens) shows its name, snaps the coordinates to its official position and height, and drops an orange ▲ pin.
 - **Left side:** once the visitor reaches the bottom, "These lines are the real Vancouver North Shore mountains. Can you find a summit?", then a counter ("3 of 95 summits found"). On phones it says "Best viewed on a laptop" until then.
 - **Mobile:** works by tapping, but the cards cover almost the full width. A "map mode" button is the suggested next step (section 8).
 
