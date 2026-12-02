@@ -261,7 +261,7 @@ main { position: relative; }
 .inv-c-trail::before { content: ""; position: absolute; left: 5px; top: 10px; bottom: 10px; border-left: 1.5px dashed var(--line); }
 .inv-c-trail li { position: relative; }
 .inv-c-dot { position: absolute; left: -30px; top: 3px; width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--fg-2); background: var(--bg); transition: background .3s, border-color .3s, transform .3s var(--ease); }
-.inv-c-trail li:hover .inv-c-dot { background: var(--hot); border-color: var(--hot); transform: scale(1.25); }
+.inv-c-trail li:hover .inv-c-dot, .inv-c-trail li.on .inv-c-dot { background: var(--hot); border-color: var(--hot); transform: scale(1.25); }   /* .on: phones, while scrolling */
 .inv-c-trail h3 { font: 500 19px/1.25 var(--f-geist); letter-spacing: -.02em; margin: 6px 0 0; }
 .inv-c-trail .inv-role { margin-top: 2px; }
 .inv-c-trail .inv-text { margin-top: 6px; }
@@ -669,6 +669,26 @@ function renderOthers() {
     `<li><i class="inv-c-dot" aria-hidden="true"></i><p class="inv-when">${esc(o.when || '')}</p><h3>${fmt(o.org)}</h3><p class="inv-role">${fmt(o.role)}</p>${o.text ? `<p class="inv-text">${fmt(o.text)}</p>` : ''}</li>`).join('')}</ol></div>`;
 }
 renderOthers();
+// Phones have no hover, so there the marker lights up for the role passing the middle of the screen as you scroll.
+const TRAIL = (() => {
+  const mq = matchMedia('(max-width: 760px), (hover: none)');
+  let on = null;
+  const set = li => { if (li === on) return; if (on) on.classList.remove('on'); on = li; if (li) li.classList.add('on'); };
+  function pick() {
+    const list = $('.inv-c-trail');
+    if (!list || !mq.matches) return set(null);
+    const line = innerHeight * .45, box = list.getBoundingClientRect();
+    if (box.top > line || box.bottom < line - 40) return set(null);   // the trail isn't at the middle of the screen
+    let next = null;
+    for (const li of list.children) { if (li.getBoundingClientRect().top <= line) next = li; else break; }
+    set(next);
+  }
+  addEventListener('scroll', pick, { passive: true });
+  addEventListener('resize', pick);
+  mq.addEventListener('change', pick);
+  pick();
+  return { pick };
+})();
 $('#p-rows').innerHTML = projects.map(p => {
   const label = p.event || p.award ? `<p class="p-tags">${esc(p.event || '')}${p.event && p.award ? ' · ' : ''}${p.award ? `<b>${esc(p.award)}</b>` : ''}</p>` : '';
   const inner = `<div><h3>${fmt(p.name)}</h3>${label}</div><div><p>${fmt(p.text)}</p>${p.stack ? `<p class="p-tags">${fmt(p.stack)}</p>` : ''}</div><span class="p-arrow" aria-hidden="true">${p.url ? '↗' : ''}</span>`;
