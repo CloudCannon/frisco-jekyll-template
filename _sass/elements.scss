@@ -7,7 +7,7 @@ html, body {
 	padding: 0;
 }
 
-body {
+body, ul {
 	font-family: 'Rubik', sans-serif;
 }
 
@@ -53,7 +53,7 @@ h2 a {
 	}
 }
 
-p, address, ul {
+p, address {
 	font-size: 1.38em;
 	margin-bottom: 20px;
 	font-weight: 300;
