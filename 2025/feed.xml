@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.8.4">Jekyll</generator><link href="/2025/feed.xml" rel="self" type="application/atom+xml" /><link href="/2025/" rel="alternate" type="text/html" /><updated>2026-12-02T06:24:01+00:00</updated><id>/2025/feed.xml</id><title type="html">VD</title><entry><title type="html">How I made this personal website (and only cried a little)</title><link href="/2025/tech/2025/07/22/how-i-made-this-personal-website/" rel="alternate" type="text/html" title="How I made this personal website (and only cried a little)" /><published>2025-07-22T00:00:00+00:00</published><updated>2025-07-22T00:00:00+00:00</updated><id>/2025/tech/2025/07/22/how-i-made-this-personal-website</id><content type="html" xml:base="/2025/tech/2025/07/22/how-i-made-this-personal-website/">&lt;p&gt;Vancouver, BC&lt;/p&gt;
+
+&lt;p&gt;Cheers to my ✨ first ever ✨ blog post! I’m normally not a blogger, as I much prefer journaling to myself. Nevertheless, I’d love a place to yap about things I’m excited about, so welcome aboard!&lt;/p&gt;
+
+&lt;p&gt;I recently launched my personal website (yay!), and what started as “just a simple online portfolio to learn React” ended up being one of the most unexpectedly rewarding (and humbling) projects I’ve done (although I didn’t use React to build this at all). I thought I’d write up a behind-the-scenes look at how I built it: what worked, what didn’t, and the little things I learned along the way.&lt;/p&gt;
+
+&lt;h3 id=&quot;my-approach-pragmatic-over-perfect&quot;&gt;My Approach: Pragmatic Over Perfect&lt;/h3&gt;
+
+&lt;p&gt;I’ve attempted building my personal websites many times in the past; none of them succeeded. I think the reason is I could not get pass the aesthetic barrier. Starting a website anew, without any .css classes, and having to figure out all the rigorous styling while looking at the scrappy, ugly website? I’d rather die.&lt;/p&gt;
+
+&lt;p&gt;But one of my biggest summer goals was to build a personal website that I’d be happy about. So, instead of getting lost in the weeds of learning every shiny new framework, I set some strict criteria:&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;strong&gt;Low learning curve:&lt;/strong&gt; I wanted to focus on content, not fighting tools&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Fast deployment:&lt;/strong&gt; From code to live site within a day&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Templated-first:&lt;/strong&gt; Beautiful design from the beginning&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Free hosting service:&lt;/strong&gt; I’m broke, sue me&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Future upscale:&lt;/strong&gt; Could scale up later without rebuilding from scratch, in case I decide to revamp the website with React, Tailwind CSS, or other fancy tech stacks&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;After digging around, I landed on &lt;strong&gt;Jekyll + GitHub Pages&lt;/strong&gt;! Static site generation with free hosting? Sold. And look at what I’ve built!&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Theme Used:&lt;/strong&gt; &lt;a href=&quot;https://github.com/CloudCannon/frisco-jekyll-template&quot;&gt;Jekyll Frisco&lt;/a&gt; - clean, minimal, and mobile-responsive out of the box.&lt;/p&gt;
+
+&lt;h3 id=&quot;setup-hell-when-ruby-versions-attack&quot;&gt;Setup Hell: When Ruby Versions Attack&lt;/h3&gt;
+
+&lt;p&gt;Setting up Jekyll on macOS was… an ordeal. What was supposed to be as simple as:&lt;/p&gt;
+
+&lt;div class=&quot;highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;brew install ruby
+gem install bundler jekyll
+bundle install
+bundle exec jekyll serve
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;quickly spiraled into a rabbit hole of version mismatches.&lt;/p&gt;
+
+&lt;p&gt;The original template I used relied on an older version of Bundler (1.16.4), which didn’t play nicely with the latest version of Ruby installed via Homebrew (at the time, Ruby 3.4.x). Some gems in the theme had deprecated dependencies, and the Gemfile.lock didn’t align with modern Ruby standards.&lt;/p&gt;
+
+&lt;p&gt;To fix this, I decided to downgrade Ruby to a more compatible version, using rbenv:&lt;/p&gt;
+
+&lt;div class=&quot;highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;brew install rbenv
+rbenv install 3.2.2
+rbenv global 3.2.2
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;Then I configured my shell to use rbenv:&lt;/p&gt;
+
+&lt;div class=&quot;highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;echo 'eval &quot;$(rbenv init - zsh)&quot;' &amp;gt;&amp;gt; ~/.zshrc
+source ~/.zshrc
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;However, things still weren’t smooth. Even though I specified Ruby 3.2.2, running &lt;code class=&quot;highlighter-rouge&quot;&gt;ruby -v&lt;/code&gt; showed 2.6.10, which turned out to be the macOS system Ruby. This meant that my shell wasn’t actually using the rbenv version yet, which explained why installing gems required &lt;code class=&quot;highlighter-rouge&quot;&gt;sudo&lt;/code&gt;. This is a big no-no, since modifying system Ruby can break macOS.&lt;/p&gt;
+
+&lt;p&gt;After troubleshooting, I realized I hadn’t fully initialized rbenv in my terminal session. Once I sourced my shell config properly and verified with &lt;code class=&quot;highlighter-rouge&quot;&gt;which ruby&lt;/code&gt; that I was indeed using the rbenv Ruby path, things started working.&lt;/p&gt;
+
+&lt;p&gt;But of course, another issue popped up: Bundler version mismatches. The system had Bundler 2.6.x, which was incompatible with the Ruby version I was now using (2.7.8 at one point due to a misconfigured global version). When I ran &lt;code class=&quot;highlighter-rouge&quot;&gt;gem install bundler&lt;/code&gt;, I got:&lt;/p&gt;
+
+&lt;div class=&quot;highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;The last version of bundler (&amp;gt;= 0) to support your Ruby &amp;amp; RubyGems was 2.4.22. Try installing it with `gem install bundler -v 2.4.22`
+
+bundler requires Ruby version &amp;gt;= 3.1.0. The current ruby version is 2.7.8.225.
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;to which, I only had to install the correct Bundler version as stated in the error message.&lt;/p&gt;
+
+&lt;p&gt;Finally, I was able to run &lt;code class=&quot;highlighter-rouge&quot;&gt;bundle install&lt;/code&gt; to set up the specific gems my Jekyll theme needs. After that, &lt;code class=&quot;highlighter-rouge&quot;&gt;bundle exec jekyll serve&lt;/code&gt; spun up the local server without issue!&lt;/p&gt;
+
+&lt;p&gt;Honestly, the setup caused the most headache, and is also the most demotivated part for me. Once I got through this phase, playing around with the theme and personalized it to my liking was such a fun journey!&lt;/p&gt;
+
+&lt;h3 id=&quot;design-philosophy-template--personality&quot;&gt;Design Philosophy: Template + Personality&lt;/h3&gt;
+
+&lt;p&gt;I kept what worked and completely modified what didn’t:&lt;/p&gt;
+&lt;h4 id=&quot;-what-i-kept&quot;&gt;✅ What I Kept:&lt;/h4&gt;
+&lt;ul&gt;
+  &lt;li&gt;Hero sections with full-screen backgrounds&lt;/li&gt;
+  &lt;li&gt;Smooth CSS transitions and fade effects&lt;/li&gt;
+  &lt;li&gt;Vertical scrolling structure with fixed navigation&lt;/li&gt;
+  &lt;li&gt;Mobile-responsive grid system&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h4 id=&quot;-what-i-changed&quot;&gt;🔧 What I Changed:&lt;/h4&gt;
+&lt;ul&gt;
+  &lt;li&gt;Content structure: Added dedicated About, Projects, and Blog sections&lt;/li&gt;
+  &lt;li&gt;Navigation: Simplified menu with better mobile UX&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h4 id=&quot;-what-i-removed&quot;&gt;💀 What I Removed:&lt;/h4&gt;
+&lt;ul&gt;
+  &lt;li&gt;Template branding and placeholder content&lt;/li&gt;
+  &lt;li&gt;Bloated CSS - I trimmed ~30% of unused styles&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;BIG tip: Do not edit files in the _site directory! That folder gets auto-generated every time you build. Learned that the hard way :( Also, since these _site files are the ones actually being rendered (not the files you make changes on), be careful with the filepaths!&lt;/p&gt;
+
+&lt;h3 id=&quot;technical-deep-dive-multi-image-background-fade-system&quot;&gt;Technical Deep Dive: Multi-Image Background Fade System&lt;/h3&gt;
+
+&lt;p&gt;The coolest feature I implemented was a dynamic background system that changes images as you scroll through sections. Here’s how it works:&lt;/p&gt;
+
+&lt;h4 id=&quot;html-structure&quot;&gt;HTML Structure:&lt;/h4&gt;
+
+&lt;div class=&quot;language-html highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;&lt;span class=&quot;nt&quot;&gt;&amp;lt;div&lt;/span&gt; &lt;span class=&quot;na&quot;&gt;class=&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;background-fade-container&quot;&lt;/span&gt;&lt;span class=&quot;nt&quot;&gt;&amp;gt;&lt;/span&gt;
+    &lt;span class=&quot;nt&quot;&gt;&amp;lt;div&lt;/span&gt; &lt;span class=&quot;na&quot;&gt;class=&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;background-fade-image active&quot;&lt;/span&gt; &lt;span class=&quot;na&quot;&gt;style=&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;background-image: url('../images/about-1.jpeg');&quot;&lt;/span&gt; &lt;span class=&quot;na&quot;&gt;id=&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;bg-1&quot;&lt;/span&gt;&lt;span class=&quot;nt&quot;&gt;&amp;gt;&amp;lt;/div&amp;gt;&lt;/span&gt;
+    &lt;span class=&quot;nt&quot;&gt;&amp;lt;div&lt;/span&gt; &lt;span class=&quot;na&quot;&gt;class=&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;background-fade-image&quot;&lt;/span&gt; &lt;span class=&quot;na&quot;&gt;style=&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;background-image: url('../images/about-2.jpeg');&quot;&lt;/span&gt; &lt;span class=&quot;na&quot;&gt;id=&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;bg-2&quot;&lt;/span&gt;&lt;span class=&quot;nt&quot;&gt;&amp;gt;&amp;lt;/div&amp;gt;&lt;/span&gt;
+    &lt;span class=&quot;nt&quot;&gt;&amp;lt;div&lt;/span&gt; &lt;span class=&quot;na&quot;&gt;class=&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;background-fade-image&quot;&lt;/span&gt; &lt;span class=&quot;na&quot;&gt;style=&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;background-image: url('../images/about-3.jpg');&quot;&lt;/span&gt; &lt;span class=&quot;na&quot;&gt;id=&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;bg-3&quot;&lt;/span&gt;&lt;span class=&quot;nt&quot;&gt;&amp;gt;&amp;lt;/div&amp;gt;&lt;/span&gt;
+    &lt;span class=&quot;c&quot;&gt;&amp;lt;!-- More background images... --&amp;gt;&lt;/span&gt;
+&lt;span class=&quot;nt&quot;&gt;&amp;lt;/div&amp;gt;&lt;/span&gt;
+
+&lt;span class=&quot;nt&quot;&gt;&amp;lt;section&lt;/span&gt; &lt;span class=&quot;na&quot;&gt;class=&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;hero&quot;&lt;/span&gt; &lt;span class=&quot;na&quot;&gt;id=&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;section-1&quot;&lt;/span&gt;&lt;span class=&quot;nt&quot;&gt;&amp;gt;&lt;/span&gt;
+    &lt;span class=&quot;c&quot;&gt;&amp;lt;!-- Content --&amp;gt;&lt;/span&gt;
+&lt;span class=&quot;nt&quot;&gt;&amp;lt;/section&amp;gt;&lt;/span&gt;
+&lt;span class=&quot;nt&quot;&gt;&amp;lt;section&lt;/span&gt; &lt;span class=&quot;na&quot;&gt;class=&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;hero&quot;&lt;/span&gt; &lt;span class=&quot;na&quot;&gt;id=&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;section-2&quot;&lt;/span&gt;&lt;span class=&quot;nt&quot;&gt;&amp;gt;&lt;/span&gt;
+    &lt;span class=&quot;c&quot;&gt;&amp;lt;!-- Content --&amp;gt;&lt;/span&gt;
+&lt;span class=&quot;nt&quot;&gt;&amp;lt;/section&amp;gt;&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;h4 id=&quot;css-implementation&quot;&gt;CSS Implementation:&lt;/h4&gt;
+
+&lt;div class=&quot;language-css highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;&lt;span class=&quot;nc&quot;&gt;.background-fade-container&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;{&lt;/span&gt;
+    &lt;span class=&quot;nl&quot;&gt;position&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;nb&quot;&gt;fixed&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;;&lt;/span&gt;
+    &lt;span class=&quot;nl&quot;&gt;top&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;m&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;;&lt;/span&gt;
+    &lt;span class=&quot;nl&quot;&gt;left&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;m&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;;&lt;/span&gt;
+    &lt;span class=&quot;nl&quot;&gt;width&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;m&quot;&gt;100vw&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;;&lt;/span&gt;
+    &lt;span class=&quot;nl&quot;&gt;height&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;m&quot;&gt;100vh&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;;&lt;/span&gt;
+    &lt;span class=&quot;nl&quot;&gt;z-index&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;m&quot;&gt;-1&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;;&lt;/span&gt; &lt;span class=&quot;c&quot;&gt;/* Behind all content */&lt;/span&gt;
+    &lt;span class=&quot;nl&quot;&gt;overflow&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;nb&quot;&gt;hidden&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;;&lt;/span&gt;
+&lt;span class=&quot;p&quot;&gt;}&lt;/span&gt;
+
+&lt;span class=&quot;nc&quot;&gt;.background-fade-image&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;{&lt;/span&gt;
+    &lt;span class=&quot;nl&quot;&gt;position&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;nb&quot;&gt;absolute&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;;&lt;/span&gt;
+    &lt;span class=&quot;nl&quot;&gt;top&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;m&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;;&lt;/span&gt;
+    &lt;span class=&quot;nl&quot;&gt;left&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;m&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;;&lt;/span&gt;
+    &lt;span class=&quot;nl&quot;&gt;width&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;m&quot;&gt;100%&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;;&lt;/span&gt;
+    &lt;span class=&quot;nl&quot;&gt;height&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;m&quot;&gt;100%&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;;&lt;/span&gt;
+    &lt;span class=&quot;nl&quot;&gt;background-size&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;cover&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;;&lt;/span&gt;
+    &lt;span class=&quot;nl&quot;&gt;background-position&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;nb&quot;&gt;center&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;;&lt;/span&gt;
+    &lt;span class=&quot;nl&quot;&gt;opacity&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;m&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;;&lt;/span&gt; &lt;span class=&quot;c&quot;&gt;/* Hidden by default */&lt;/span&gt;
+    &lt;span class=&quot;nl&quot;&gt;transition&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;opacity&lt;/span&gt; &lt;span class=&quot;m&quot;&gt;0.7s&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;ease-in-out&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;;&lt;/span&gt;
+    &lt;span class=&quot;py&quot;&gt;will-change&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;opacity&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;;&lt;/span&gt; &lt;span class=&quot;c&quot;&gt;/* Performance hint */&lt;/span&gt;
+&lt;span class=&quot;p&quot;&gt;}&lt;/span&gt;
+
+&lt;span class=&quot;nc&quot;&gt;.background-fade-image.active&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;{&lt;/span&gt;
+    &lt;span class=&quot;nl&quot;&gt;opacity&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;m&quot;&gt;1&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;;&lt;/span&gt; &lt;span class=&quot;c&quot;&gt;/* Show active background */&lt;/span&gt;
+&lt;span class=&quot;p&quot;&gt;}&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;h4 id=&quot;javascript-magic&quot;&gt;JavaScript Magic:&lt;/h4&gt;
+&lt;div class=&quot;language-javascript highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;&lt;span class=&quot;nb&quot;&gt;document&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nx&quot;&gt;addEventListener&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;dl&quot;&gt;'&lt;/span&gt;&lt;span class=&quot;s1&quot;&gt;DOMContentLoaded&lt;/span&gt;&lt;span class=&quot;dl&quot;&gt;'&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;()&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&amp;gt;&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;{&lt;/span&gt;
+    &lt;span class=&quot;kd&quot;&gt;const&lt;/span&gt; &lt;span class=&quot;nx&quot;&gt;contentSections&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nb&quot;&gt;document&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nx&quot;&gt;querySelectorAll&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;dl&quot;&gt;'&lt;/span&gt;&lt;span class=&quot;s1&quot;&gt;.hero&lt;/span&gt;&lt;span class=&quot;dl&quot;&gt;'&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;);&lt;/span&gt;
+    &lt;span class=&quot;kd&quot;&gt;const&lt;/span&gt; &lt;span class=&quot;nx&quot;&gt;backgroundImages&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nb&quot;&gt;document&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nx&quot;&gt;querySelectorAll&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;dl&quot;&gt;'&lt;/span&gt;&lt;span class=&quot;s1&quot;&gt;.background-fade-image&lt;/span&gt;&lt;span class=&quot;dl&quot;&gt;'&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;);&lt;/span&gt;
+
+    &lt;span class=&quot;kd&quot;&gt;const&lt;/span&gt; &lt;span class=&quot;nx&quot;&gt;observer&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;new&lt;/span&gt; &lt;span class=&quot;nx&quot;&gt;IntersectionObserver&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;((&lt;/span&gt;&lt;span class=&quot;nx&quot;&gt;entries&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&amp;gt;&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;{&lt;/span&gt;
+        &lt;span class=&quot;nx&quot;&gt;entries&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nx&quot;&gt;forEach&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;nx&quot;&gt;entry&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&amp;gt;&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;{&lt;/span&gt;
+            &lt;span class=&quot;k&quot;&gt;if&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;nx&quot;&gt;entry&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nx&quot;&gt;isIntersecting&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;{&lt;/span&gt;
+                &lt;span class=&quot;kd&quot;&gt;const&lt;/span&gt; &lt;span class=&quot;nx&quot;&gt;sectionIndex&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nb&quot;&gt;Array&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;k&quot;&gt;from&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;nx&quot;&gt;contentSections&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;).&lt;/span&gt;&lt;span class=&quot;nx&quot;&gt;indexOf&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;nx&quot;&gt;entry&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nx&quot;&gt;target&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;);&lt;/span&gt;
+                &lt;span class=&quot;kd&quot;&gt;const&lt;/span&gt; &lt;span class=&quot;nx&quot;&gt;currentBg&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nx&quot;&gt;backgroundImages&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;nx&quot;&gt;sectionIndex&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;];&lt;/span&gt;
+                
+                &lt;span class=&quot;c1&quot;&gt;// Remove active class from all backgrounds&lt;/span&gt;
+                &lt;span class=&quot;nx&quot;&gt;backgroundImages&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nx&quot;&gt;forEach&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;nx&quot;&gt;bg&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&amp;gt;&lt;/span&gt; &lt;span class=&quot;nx&quot;&gt;bg&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nx&quot;&gt;classList&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nx&quot;&gt;remove&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;dl&quot;&gt;'&lt;/span&gt;&lt;span class=&quot;s1&quot;&gt;active&lt;/span&gt;&lt;span class=&quot;dl&quot;&gt;'&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;));&lt;/span&gt;
+                
+                &lt;span class=&quot;c1&quot;&gt;// Activate current background&lt;/span&gt;
+                &lt;span class=&quot;k&quot;&gt;if&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;nx&quot;&gt;currentBg&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;{&lt;/span&gt;
+                    &lt;span class=&quot;nx&quot;&gt;currentBg&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nx&quot;&gt;classList&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nx&quot;&gt;add&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;dl&quot;&gt;'&lt;/span&gt;&lt;span class=&quot;s1&quot;&gt;active&lt;/span&gt;&lt;span class=&quot;dl&quot;&gt;'&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;);&lt;/span&gt;
+                &lt;span class=&quot;p&quot;&gt;}&lt;/span&gt;
+            &lt;span class=&quot;p&quot;&gt;}&lt;/span&gt;
+        &lt;span class=&quot;p&quot;&gt;});&lt;/span&gt;
+    &lt;span class=&quot;p&quot;&gt;},&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;{&lt;/span&gt;
+        &lt;span class=&quot;na&quot;&gt;root&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;kc&quot;&gt;null&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt;
+        &lt;span class=&quot;na&quot;&gt;rootMargin&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;dl&quot;&gt;'&lt;/span&gt;&lt;span class=&quot;s1&quot;&gt;0px&lt;/span&gt;&lt;span class=&quot;dl&quot;&gt;'&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt;
+        &lt;span class=&quot;na&quot;&gt;threshold&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;mf&quot;&gt;0.5&lt;/span&gt; &lt;span class=&quot;c1&quot;&gt;// Trigger when 50% of section is visible&lt;/span&gt;
+    &lt;span class=&quot;p&quot;&gt;});&lt;/span&gt;
+
+    &lt;span class=&quot;c1&quot;&gt;// Observe all content sections&lt;/span&gt;
+    &lt;span class=&quot;nx&quot;&gt;contentSections&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nx&quot;&gt;forEach&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;nx&quot;&gt;section&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&amp;gt;&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;{&lt;/span&gt;
+        &lt;span class=&quot;nx&quot;&gt;observer&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nx&quot;&gt;observe&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;nx&quot;&gt;section&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;);&lt;/span&gt;
+    &lt;span class=&quot;p&quot;&gt;});&lt;/span&gt;
+&lt;span class=&quot;p&quot;&gt;});&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;&lt;strong&gt;Why This Approach Works:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;Performance:&lt;/strong&gt; Uses CSS transforms and opacity (GPU-accelerated)&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Smooth:&lt;/strong&gt; Intersection Observer prevents janky scroll events&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Flexible:&lt;/strong&gt; Easy to add/remove background images&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Accessible:&lt;/strong&gt; Doesn’t interfere with screen readers&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3 id=&quot;hosting-with-github-pages&quot;&gt;Hosting with GitHub Pages&lt;/h3&gt;
+&lt;p&gt;This part was actually smooth. After pushing my code to a (username).github.io repo, GitHub automatically built and deployed it. Neat!&lt;/p&gt;
+
+&lt;h3 id=&quot;final-touches--lessons-learned&quot;&gt;Final Touches &amp;amp; Lessons Learned&lt;/h3&gt;
+&lt;p&gt;Before launching, I:&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;Ran everything through Lighthouse for performance/accessibility checks.&lt;/li&gt;
+  &lt;li&gt;Wrote alt text for every image (because ✨ inclusive design ✨).&lt;/li&gt;
+  &lt;li&gt;Added basic SEO: &lt;meta /&gt; tags, social link previews, and good titles.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h4 id=&quot;things-i-learned&quot;&gt;Things I learned:&lt;/h4&gt;
+&lt;ul&gt;
+  &lt;li&gt;Jekyll is powerful but not super beginner-friendly.&lt;/li&gt;
+  &lt;li&gt;Don’t edit _site/. It’s like editing your build/ folder in React.&lt;/li&gt;
+  &lt;li&gt;Test on multiple browsers. Rendering quirks are real.&lt;/li&gt;
+  &lt;li&gt;GitHub Pages is free hosting magic.&lt;/li&gt;
+  &lt;li&gt;Sometimes it’s easier to delete a broken feature than fix it.&lt;/li&gt;
+  &lt;li&gt;CSS inheritance can be really unintuitive, especially across nested sections&lt;/li&gt;
+  &lt;li&gt;Z-index bugs are often not bugs, just misunderstood stacking contexts&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h4 id=&quot;writing-clean-html-is-still-a-superpower&quot;&gt;Writing clean HTML is still a superpower&lt;/h4&gt;
+&lt;ul&gt;
+  &lt;li&gt;You don’t need React to make something look and feel modern&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3 id=&quot;whats-next&quot;&gt;What’s Next?&lt;/h3&gt;
+&lt;p&gt;Maybe light/dark mode. Maybe I’ll embed a cat cam. Or maybe I’ll neglect the website and go on to check off other items on my bucket list. Who knows?&lt;/p&gt;
+
+&lt;p&gt;For now, I’m just happy this site exists. It’s like my digital living room - neat, cozy, with just a touch of chaos ❤️&lt;/p&gt;
+
+&lt;h3 id=&quot;thats-it&quot;&gt;That’s it!&lt;/h3&gt;
+&lt;p&gt;Thanks for reading! (I totally didn’t get lazy midway and shorten the technical deep dive part, but) If you are building something similar and would love to share with me, please don’t hesitate to contact me through the channels listed on my homepage! I’d love to see your work blooms :)&lt;/p&gt;</content><author><name></name></author><summary type="html">Vancouver, BC</summary></entry><entry><title type="html">Health effects of friendship</title><link href="/2025/friendship/health/2016/08/12/health/" rel="alternate" type="text/html" title="Health effects of friendship" /><published>2016-08-12T00:00:00+00:00</published><updated>2016-08-12T00:00:00+00:00</updated><id>/2025/friendship/health/2016/08/12/health</id><content type="html" xml:base="/2025/friendship/health/2016/08/12/health/">&lt;p&gt;Conventional wisdom suggests that good friendships enhance an individual’s sense of happiness and overall well-being. Indeed, a number of studies have found that strong social supports improve a woman’s prospects for good health and longevity. Conversely, loneliness and a lack of social supports have been linked to an increased risk of heart disease, viral infections, and cancer, as well as higher mortality rates overall. Two researchers have even termed friendship networks a “behavioral vaccine” that boosts both physical and mental health.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;https://source.unsplash.com/random/1500x1000&quot; alt=&quot;Man&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;While there is an impressive body of research linking friendship and health, the precise reasons for the connection remain unclear. Most of the studies in this area are large prospective studies that follow people over a period of time, and while there may be a correlation between the two variables (friendship and health status), researchers still do not know if there is a cause and effect relationship, such as the notion that good friendships actually improve health.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;https://source.unsplash.com/random/1500x1001&quot; alt=&quot;Thai&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;A number of theories have attempted to explain this link. These theories have included that good friends encourage their friends to lead more healthy lifestyles; that good friends encourage their friends to seek help and access services when needed; that good friends enhance their friends’ coping skills in dealing with illness and other health problems; and that good friends actually affect physiological pathways that are protective of health.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;https://source.unsplash.com/random/1500x1002&quot; alt=&quot;lavender flowers&quot; /&gt;&lt;/p&gt;</content><author><name></name></author><summary type="html">Conventional wisdom suggests that good friendships enhance an individual’s sense of happiness and overall well-being. Indeed, a number of studies have found that strong social supports improve a woman’s prospects for good health and longevity. Conversely, loneliness and a lack of social supports have been linked to an increased risk of heart disease, viral infections, and cancer, as well as higher mortality rates overall. Two researchers have even termed friendship networks a “behavioral vaccine” that boosts both physical and mental health.</summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://source.unsplash.com/collection/375719/2000x1322?a=.png" /></entry><entry><title type="html">Development Issues</title><link href="/2025/friendship/psychology/2016/08/06/development-issues/" rel="alternate" type="text/html" title="Development Issues" /><published>2016-08-06T00:00:00+00:00</published><updated>2016-08-06T00:00:00+00:00</updated><id>/2025/friendship/psychology/2016/08/06/development-issues</id><content type="html" xml:base="/2025/friendship/psychology/2016/08/06/development-issues/">&lt;p&gt;Children with Attention deficit hyperactivity disorder (ADHD) may not have difficulty forming friendships, though they may have a hard time keeping them, due to impulsive behavior and hyperactivity. Children with Attention deficit disorder (ADD) may not have as much trouble keeping and maintaining friendships, though inattentiveness may complicate the processes.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;https://source.unsplash.com/random/1500x1000&quot; alt=&quot;Cat&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;Parents of children with ADHD worry about their children’s ability to form long-lasting friendships. According to Edelman, “Making and keeping friends requires ‘hundreds’ of skills – talking, listening, sharing, being empathetic, and so on. These skills do not come naturally to children with ADD”. Difficulty listening to others also inhibits children with ADD or ADHD from forming good friendships. Children with these disorders can also drive away others by “blurting out unkind comments”. Their disruptive behavior can become too distracting to classmates.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;https://source.unsplash.com/random/1500x1001&quot; alt=&quot;Lady bugs&quot; /&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;autism&quot;&gt;Autism&lt;/h2&gt;
+&lt;p&gt;Children with autism spectrum disorders usually have some difficulty forming friendships. Certain symptoms of autism can interfere with the formation of interpersonal relations, such as a preference for routine actions, resistance to change, obsession with particular interests or rituals, and a lack of typical social skills. Children with autism spectrum disorders have been found to be more likely to be close friends of one person, rather than having groups of friends. Additionally, they are more likely to be close friends of other children with some sort of a disability.[26] A sense of parental attachment aids in the quality of friendships in children with autism spectrum disorders; a sense of attachment with one’s parents compensates for a lack of social skills that would usually inhibit friendships.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;https://source.unsplash.com/random/1500x1002&quot; alt=&quot;apricot&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;With time, moderation, and proper instruction, children with autism spectrum disorder are able to form friendships after realizing their own strengths and weaknesses. A study done by Frankel et al. showed that parental intervention and instruction plays an important role in such children developing friendships. Along with parental intervention, school professionals play an important role in teaching social skills and peer interaction. Paraprofessionals, specifically one-on-one aides and classroom aides, are often placed with children with autism spectrum disorders in order to facilitate friendships and guide the child in making and maintaining substantial friendships.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;https://source.unsplash.com/random/1500x1003&quot; alt=&quot;Marketing&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;Although lessons and training may help peers of children with autism, bullying is still a major concern in social situations. According to Anahad O’Connor of The New York Times, bullying is most likely to occur against autistic children who have the most potential to live independently, such as those with Asperger syndrome. Such children are more at risk because they have as many of the rituals and lack of social skills as children with full autism, but they are more likely to be mainstreamed in school, since they are on the higher-functioning end of the autism spectrum. Children on the autism spectrum have more difficulty picking up on social cues of when they are maliciously being made fun of, so they do not always know when they are being bullied.&lt;/p&gt;</content><author><name></name></author><summary type="html">Children with Attention deficit hyperactivity disorder (ADHD) may not have difficulty forming friendships, though they may have a hard time keeping them, due to impulsive behavior and hyperactivity. Children with Attention deficit disorder (ADD) may not have as much trouble keeping and maintaining friendships, though inattentiveness may complicate the processes.</summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://source.unsplash.com/collection/375719/2000x1322?a=.png" /></entry><entry><title type="html">Life cycle of friendships</title><link href="/2025/friendship/2016/08/02/life-cycle/" rel="alternate" type="text/html" title="Life cycle of friendships" /><published>2016-08-02T00:00:00+00:00</published><updated>2016-08-02T00:00:00+00:00</updated><id>/2025/friendship/2016/08/02/life-cycle</id><content type="html" xml:base="/2025/friendship/2016/08/02/life-cycle/">&lt;p&gt;Three significant factors make the formation of a friendship possible:&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;Proximity – nearness or having a place or places to interact&lt;/li&gt;
+  &lt;li&gt;Repeated, unplanned interactions&lt;/li&gt;
+  &lt;li&gt;A setting that encourages people to confide in each other&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;&lt;img src=&quot;https://source.unsplash.com/random/1500x1000&quot; alt=&quot;Coins&quot; /&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;dissolution&quot;&gt;Dissolution&lt;/h2&gt;
+&lt;p&gt;Friendships end for many different reasons. Sometimes friends move away from each other and the relationship wanes due to the distance. Digital technology has however made geographic distance less of an obstacle to maintaining a friendship. Sometimes divorce causes an end to friendships, as people drop one or both of the divorcing people. For young people, friendships may end as a result of acceptance into new social groups.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;https://source.unsplash.com/random/1500x1001&quot; alt=&quot;American River&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;Friendships may end by fading quietly away or may end suddenly. How and whether to talk about the end of a friendship is a matter of etiquette that depends on the circumstances.&lt;/p&gt;</content><author><name></name></author><summary type="html">Three significant factors make the formation of a friendship possible:</summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://source.unsplash.com/collection/375719/2000x1322?a=.png" /></entry><entry><title type="html">Psychology of friendship</title><link href="/2025/friendship/science/2016/07/28/psychology-of-friendship/" rel="alternate" type="text/html" title="Psychology of friendship" /><published>2016-07-28T00:00:00+00:00</published><updated>2016-07-28T00:00:00+00:00</updated><id>/2025/friendship/science/2016/07/28/psychology-of-friendship</id><content type="html" xml:base="/2025/friendship/science/2016/07/28/psychology-of-friendship/">&lt;p&gt;In the typical sequence of an individual’s emotional development, friendships come after parental bonding and before pair bonding. In the intervening period between the end of early childhood and the onset of full adulthood, friendships are often the most important relationships in the emotional life of the adolescent, and are often more intense than relationships later in life. The absence of friends can be emotionally damaging.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;https://source.unsplash.com/random/1500x1000&quot; alt=&quot;Fair&quot; /&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;evolution&quot;&gt;Evolution&lt;/h2&gt;
+
+&lt;p&gt;The evolutionary psychology approach to human development has led to the theory of Dunbar’s number, proposed by British anthropologist Robin Dunbar. He theorized that there is a limit of approximately 150 people with whom a human can maintain stable social relationships.&lt;/p&gt;
+
+&lt;h2 id=&quot;childhood&quot;&gt;Childhood&lt;/h2&gt;
+
+&lt;p&gt;In childhood, friendships are often based on the sharing of toys, and the enjoyment received from performing activities together. These friendships are maintained through affection, sharing, and creative playtime. While sharing is difficult for children at this age, they are more likely to share with someone they consider to be a friend. As children mature, they become less individualized and are more aware of others.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;https://source.unsplash.com/random/1500x1001&quot; alt=&quot;Gleise&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;They begin to see their friends’ points of view, and enjoy playing in groups. They also experience peer rejection as they move through the middle childhood years. Establishing good friendships at a young age helps a child to be better acclimated in society later on in their life. In a 1975 study, Bigelow and La Gaipa found that expectations for a “best friend” become increasingly complex as a child gets older. The study investigated such criteria in a sample of 480 children between the ages of six and fourteen.&lt;/p&gt;
+
+&lt;p&gt;Their findings highlighted three stages of development in friendship expectations. In the first stage, children emphasized shared activities and the importance of geographical closeness. In the second, they emphasized sharing, loyalty, and commitment. In the final stage, they increasingly desired similar attitudes, values, and interests.&lt;/p&gt;
+
+&lt;h2 id=&quot;prize-friendships&quot;&gt;Prize friendships&lt;/h2&gt;
+
+&lt;p&gt;According to Berndt, children prize friendships that are high in pro-social behavior, intimacy, and other positive features; they are troubled by friendships that are high in conflict, dominance, rivalry, and other negative features. High-quality friendships have often been assumed to have positive effects on many aspects of children’s social development. Perceived benefits from such friendships include enhanced social success, but they apparently do not include an effect on children’s general self-esteem.&lt;/p&gt;
+
+&lt;p&gt;Numerous studies with adults suggest that friendships and other supportive relationships do enhance self-esteem. Other potential benefits of friendship include the opportunity to learn about empathy and problem solving. Coaching from parents can be useful in helping children to make friends. Eileen Kennedy-Moore describes three key ingredients of children’s friendship formation: (1) openness, (2) similarity, and (3) shared fun. Parents can also help children understand social guidelines they haven’t learned on their own.&lt;/p&gt;
+
+&lt;p&gt;Drawing from research by Robert Selman and others, Kennedy-Moore outlines developmental stages in children’s friendship, reflecting an increasing capacity to understand others’ perspectives: “I Want It My Way”, “What’s In It For Me?”, “By the Rules”, “Caring and Sharing”, and “Friends Through Thick and Thin.”&lt;/p&gt;</content><author><name></name></author><summary type="html">In the typical sequence of an individual’s emotional development, friendships come after parental bonding and before pair bonding. In the intervening period between the end of early childhood and the onset of full adulthood, friendships are often the most important relationships in the emotional life of the adolescent, and are often more intense than relationships later in life. The absence of friends can be emotionally damaging.</summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://source.unsplash.com/collection/375719/2000x1322?a=.png" /></entry></feed>

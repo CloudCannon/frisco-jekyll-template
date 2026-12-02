@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+
+		<!-- Begin Jekyll SEO tag v2.5.0 -->
+<title>How I made this personal website (and only cried a little) | VD</title>
+<meta name="generator" content="Jekyll v3.8.4" />
+<meta property="og:title" content="How I made this personal website (and only cried a little)" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="From Jekyll setup nightmares to multi-image background fades - a technical deep dive into building my first personal website" />
+<meta property="og:description" content="From Jekyll setup nightmares to multi-image background fades - a technical deep dive into building my first personal website" />
+<meta property="og:site_name" content="VD" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2025-07-22T00:00:00+00:00" />
+<script type="application/ld+json">
+{"@type":"BlogPosting","headline":"How I made this personal website (and only cried a little)","dateModified":"2025-07-22T00:00:00+00:00","datePublished":"2025-07-22T00:00:00+00:00","mainEntityOfPage":{"@type":"WebPage","@id":"/2025/tech/2025/07/22/how-i-made-this-personal-website/"},"description":"From Jekyll setup nightmares to multi-image background fades - a technical deep dive into building my first personal website","url":"/2025/tech/2025/07/22/how-i-made-this-personal-website/","@context":"http://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+		<link type="application/atom+xml" rel="alternate" href="/2025/feed.xml" title="VD" />
+
+		<link rel="apple-touch-icon" href="/2025/apple-touch-icon.png">
+		<link rel="icon" type="image/png" href="/2025/touch-icon.png" sizes="192x192">
+		<!-- <link rel="icon" type="image/png" href="/2025/images/favicon.png"> -->
+
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:300|Rubik:300">
+		<link rel="stylesheet" href="/2025/css/screen.css">
+
+		
+	</head>
+
+	<body>
+		<header id="mainHeader">
+			<div class="container">
+				<div class="company-name">
+					<a href="/2025/">
+						<span class="dark-logo">
+							<img width="104" height="38" src="/2025/images/house.png" alt="dark house logo">
+						</span>
+						<span class="light-logo">
+							<img width="104" height="38" src="/2025/images/house.png" alt="light house logo" style="filter: invert(100%);">
+						</span>
+					</a>
+				</div>
+				<nav>
+	<a class="nav-toggle" id="open-nav" href="#">&#9776;</a>
+	
+		
+		
+
+		
+		<a href="/2025/" class="" >Home</a>
+	
+		
+		
+
+		
+		<a href="/2025/about/" class="" >About</a>
+	
+		
+		
+
+		
+		<a href="/2025/blog/" class="" >Blog</a>
+	
+		
+		
+
+		
+		<a href="/2025/gallery/" class="" >Gallery</a>
+	
+		
+		
+
+		
+		<a href="/2025/resume/" class="" >Resume</a>
+	
+		
+		
+
+		
+		<a href="/2025/coming-soon/" class="" >Coming soon...</a>
+	
+</nav>
+
+				<p class="editor-link"><a style="display:inline;" href="cloudcannon:collections/_data/navigation.yml" class="btn"><strong>&#9998;</strong> Edit navigation</a></p>
+			</div>
+		</header>
+
+		<section class="hero" style="background-image: url(/2025)">
+	<div class="inner-hero text-container">
+		<div class="hero-text-container">
+			<h1>How I made this personal website (and only cried a little)</h1>
+			<p class="subtext">From Jekyll setup nightmares to multi-image background fades - a technical deep dive into building my first personal website</p>
+		</div>
+	</div>
+</section>
+
+<!-- <section>
+	<div class="blog-post text-container">
+		<p class="editor-link"><a href="cloudcannon:collections/_posts/2025-07-22-how-i-made-this-personal-website.md" class="btn"><strong>&#9998;</strong> Edit Post</a></p>
+		<p class="post-details">
+	
+		<span class="blog-filter">
+			<a href="/2025/category/tech/">Tech</a>
+		</span>
+	
+	<span class="post-date">July 22, 2025</span>
+</p>
+
+
+		<div class="post-content">
+			<p>Vancouver, BC</p>
+
+<p>Cheers to my ✨ first ever ✨ blog post! I’m normally not a blogger, as I much prefer journaling to myself. Nevertheless, I’d love a place to yap about things I’m excited about, so welcome aboard!</p>
+
+<p>I recently launched my personal website (yay!), and what started as “just a simple online portfolio to learn React” ended up being one of the most unexpectedly rewarding (and humbling) projects I’ve done (although I didn’t use React to build this at all). I thought I’d write up a behind-the-scenes look at how I built it: what worked, what didn’t, and the little things I learned along the way.</p>
+
+<h3 id="my-approach-pragmatic-over-perfect">My Approach: Pragmatic Over Perfect</h3>
+
+<p>I’ve attempted building my personal websites many times in the past; none of them succeeded. I think the reason is I could not get pass the aesthetic barrier. Starting a website anew, without any .css classes, and having to figure out all the rigorous styling while looking at the scrappy, ugly website? I’d rather die.</p>
+
+<p>But one of my biggest summer goals was to build a personal website that I’d be happy about. So, instead of getting lost in the weeds of learning every shiny new framework, I set some strict criteria:</p>
+
+<ol>
+  <li><strong>Low learning curve:</strong> I wanted to focus on content, not fighting tools</li>
+  <li><strong>Fast deployment:</strong> From code to live site within a day</li>
+  <li><strong>Templated-first:</strong> Beautiful design from the beginning</li>
+  <li><strong>Free hosting service:</strong> I’m broke, sue me</li>
+  <li><strong>Future upscale:</strong> Could scale up later without rebuilding from scratch, in case I decide to revamp the website with React, Tailwind CSS, or other fancy tech stacks</li>
+</ol>
+
+<p>After digging around, I landed on <strong>Jekyll + GitHub Pages</strong>! Static site generation with free hosting? Sold. And look at what I’ve built!</p>
+
+<p><strong>Theme Used:</strong> <a href="https://github.com/CloudCannon/frisco-jekyll-template">Jekyll Frisco</a> - clean, minimal, and mobile-responsive out of the box.</p>
+
+<h3 id="setup-hell-when-ruby-versions-attack">Setup Hell: When Ruby Versions Attack</h3>
+
+<p>Setting up Jekyll on macOS was… an ordeal. What was supposed to be as simple as:</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>brew install ruby
+gem install bundler jekyll
+bundle install
+bundle exec jekyll serve
+</code></pre></div></div>
+
+<p>quickly spiraled into a rabbit hole of version mismatches.</p>
+
+<p>The original template I used relied on an older version of Bundler (1.16.4), which didn’t play nicely with the latest version of Ruby installed via Homebrew (at the time, Ruby 3.4.x). Some gems in the theme had deprecated dependencies, and the Gemfile.lock didn’t align with modern Ruby standards.</p>
+
+<p>To fix this, I decided to downgrade Ruby to a more compatible version, using rbenv:</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>brew install rbenv
+rbenv install 3.2.2
+rbenv global 3.2.2
+</code></pre></div></div>
+
+<p>Then I configured my shell to use rbenv:</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>echo 'eval "$(rbenv init - zsh)"' &gt;&gt; ~/.zshrc
+source ~/.zshrc
+</code></pre></div></div>
+
+<p>However, things still weren’t smooth. Even though I specified Ruby 3.2.2, running <code class="highlighter-rouge">ruby -v</code> showed 2.6.10, which turned out to be the macOS system Ruby. This meant that my shell wasn’t actually using the rbenv version yet, which explained why installing gems required <code class="highlighter-rouge">sudo</code>. This is a big no-no, since modifying system Ruby can break macOS.</p>
+
+<p>After troubleshooting, I realized I hadn’t fully initialized rbenv in my terminal session. Once I sourced my shell config properly and verified with <code class="highlighter-rouge">which ruby</code> that I was indeed using the rbenv Ruby path, things started working.</p>
+
+<p>But of course, another issue popped up: Bundler version mismatches. The system had Bundler 2.6.x, which was incompatible with the Ruby version I was now using (2.7.8 at one point due to a misconfigured global version). When I ran <code class="highlighter-rouge">gem install bundler</code>, I got:</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>The last version of bundler (&gt;= 0) to support your Ruby &amp; RubyGems was 2.4.22. Try installing it with `gem install bundler -v 2.4.22`
+
+bundler requires Ruby version &gt;= 3.1.0. The current ruby version is 2.7.8.225.
+</code></pre></div></div>
+
+<p>to which, I only had to install the correct Bundler version as stated in the error message.</p>
+
+<p>Finally, I was able to run <code class="highlighter-rouge">bundle install</code> to set up the specific gems my Jekyll theme needs. After that, <code class="highlighter-rouge">bundle exec jekyll serve</code> spun up the local server without issue!</p>
+
+<p>Honestly, the setup caused the most headache, and is also the most demotivated part for me. Once I got through this phase, playing around with the theme and personalized it to my liking was such a fun journey!</p>
+
+<h3 id="design-philosophy-template--personality">Design Philosophy: Template + Personality</h3>
+
+<p>I kept what worked and completely modified what didn’t:</p>
+<h4 id="-what-i-kept">✅ What I Kept:</h4>
+<ul>
+  <li>Hero sections with full-screen backgrounds</li>
+  <li>Smooth CSS transitions and fade effects</li>
+  <li>Vertical scrolling structure with fixed navigation</li>
+  <li>Mobile-responsive grid system</li>
+</ul>
+
+<h4 id="-what-i-changed">🔧 What I Changed:</h4>
+<ul>
+  <li>Content structure: Added dedicated About, Projects, and Blog sections</li>
+  <li>Navigation: Simplified menu with better mobile UX</li>
+</ul>
+
+<h4 id="-what-i-removed">💀 What I Removed:</h4>
+<ul>
+  <li>Template branding and placeholder content</li>
+  <li>Bloated CSS - I trimmed ~30% of unused styles</li>
+</ul>
+
+<p>BIG tip: Do not edit files in the _site directory! That folder gets auto-generated every time you build. Learned that the hard way :( Also, since these _site files are the ones actually being rendered (not the files you make changes on), be careful with the filepaths!</p>
+
+<h3 id="technical-deep-dive-multi-image-background-fade-system">Technical Deep Dive: Multi-Image Background Fade System</h3>
+
+<p>The coolest feature I implemented was a dynamic background system that changes images as you scroll through sections. Here’s how it works:</p>
+
+<h4 id="html-structure">HTML Structure:</h4>
+
+<div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;div</span> <span class="na">class=</span><span class="s">"background-fade-container"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;div</span> <span class="na">class=</span><span class="s">"background-fade-image active"</span> <span class="na">style=</span><span class="s">"background-image: url('../images/about-1.jpeg');"</span> <span class="na">id=</span><span class="s">"bg-1"</span><span class="nt">&gt;&lt;/div&gt;</span>
+    <span class="nt">&lt;div</span> <span class="na">class=</span><span class="s">"background-fade-image"</span> <span class="na">style=</span><span class="s">"background-image: url('../images/about-2.jpeg');"</span> <span class="na">id=</span><span class="s">"bg-2"</span><span class="nt">&gt;&lt;/div&gt;</span>
+    <span class="nt">&lt;div</span> <span class="na">class=</span><span class="s">"background-fade-image"</span> <span class="na">style=</span><span class="s">"background-image: url('../images/about-3.jpg');"</span> <span class="na">id=</span><span class="s">"bg-3"</span><span class="nt">&gt;&lt;/div&gt;</span>
+    <span class="c">&lt;!-- More background images... --&gt;</span>
+<span class="nt">&lt;/div&gt;</span>
+
+<span class="nt">&lt;section</span> <span class="na">class=</span><span class="s">"hero"</span> <span class="na">id=</span><span class="s">"section-1"</span><span class="nt">&gt;</span>
+    <span class="c">&lt;!-- Content --&gt;</span>
+<span class="nt">&lt;/section&gt;</span>
+<span class="nt">&lt;section</span> <span class="na">class=</span><span class="s">"hero"</span> <span class="na">id=</span><span class="s">"section-2"</span><span class="nt">&gt;</span>
+    <span class="c">&lt;!-- Content --&gt;</span>
+<span class="nt">&lt;/section&gt;</span>
+</code></pre></div></div>
+
+<h4 id="css-implementation">CSS Implementation:</h4>
+
+<div class="language-css highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">.background-fade-container</span> <span class="p">{</span>
+    <span class="nl">position</span><span class="p">:</span> <span class="nb">fixed</span><span class="p">;</span>
+    <span class="nl">top</span><span class="p">:</span> <span class="m">0</span><span class="p">;</span>
+    <span class="nl">left</span><span class="p">:</span> <span class="m">0</span><span class="p">;</span>
+    <span class="nl">width</span><span class="p">:</span> <span class="m">100vw</span><span class="p">;</span>
+    <span class="nl">height</span><span class="p">:</span> <span class="m">100vh</span><span class="p">;</span>
+    <span class="nl">z-index</span><span class="p">:</span> <span class="m">-1</span><span class="p">;</span> <span class="c">/* Behind all content */</span>
+    <span class="nl">overflow</span><span class="p">:</span> <span class="nb">hidden</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="nc">.background-fade-image</span> <span class="p">{</span>
+    <span class="nl">position</span><span class="p">:</span> <span class="nb">absolute</span><span class="p">;</span>
+    <span class="nl">top</span><span class="p">:</span> <span class="m">0</span><span class="p">;</span>
+    <span class="nl">left</span><span class="p">:</span> <span class="m">0</span><span class="p">;</span>
+    <span class="nl">width</span><span class="p">:</span> <span class="m">100%</span><span class="p">;</span>
+    <span class="nl">height</span><span class="p">:</span> <span class="m">100%</span><span class="p">;</span>
+    <span class="nl">background-size</span><span class="p">:</span> <span class="n">cover</span><span class="p">;</span>
+    <span class="nl">background-position</span><span class="p">:</span> <span class="nb">center</span><span class="p">;</span>
+    <span class="nl">opacity</span><span class="p">:</span> <span class="m">0</span><span class="p">;</span> <span class="c">/* Hidden by default */</span>
+    <span class="nl">transition</span><span class="p">:</span> <span class="n">opacity</span> <span class="m">0.7s</span> <span class="n">ease-in-out</span><span class="p">;</span>
+    <span class="py">will-change</span><span class="p">:</span> <span class="n">opacity</span><span class="p">;</span> <span class="c">/* Performance hint */</span>
+<span class="p">}</span>
+
+<span class="nc">.background-fade-image.active</span> <span class="p">{</span>
+    <span class="nl">opacity</span><span class="p">:</span> <span class="m">1</span><span class="p">;</span> <span class="c">/* Show active background */</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h4 id="javascript-magic">JavaScript Magic:</h4>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">document</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="dl">'</span><span class="s1">DOMContentLoaded</span><span class="dl">'</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="nx">contentSections</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">querySelectorAll</span><span class="p">(</span><span class="dl">'</span><span class="s1">.hero</span><span class="dl">'</span><span class="p">);</span>
+    <span class="kd">const</span> <span class="nx">backgroundImages</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">querySelectorAll</span><span class="p">(</span><span class="dl">'</span><span class="s1">.background-fade-image</span><span class="dl">'</span><span class="p">);</span>
+
+    <span class="kd">const</span> <span class="nx">observer</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">IntersectionObserver</span><span class="p">((</span><span class="nx">entries</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+        <span class="nx">entries</span><span class="p">.</span><span class="nx">forEach</span><span class="p">(</span><span class="nx">entry</span> <span class="o">=&gt;</span> <span class="p">{</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nx">entry</span><span class="p">.</span><span class="nx">isIntersecting</span><span class="p">)</span> <span class="p">{</span>
+                <span class="kd">const</span> <span class="nx">sectionIndex</span> <span class="o">=</span> <span class="nb">Array</span><span class="p">.</span><span class="k">from</span><span class="p">(</span><span class="nx">contentSections</span><span class="p">).</span><span class="nx">indexOf</span><span class="p">(</span><span class="nx">entry</span><span class="p">.</span><span class="nx">target</span><span class="p">);</span>
+                <span class="kd">const</span> <span class="nx">currentBg</span> <span class="o">=</span> <span class="nx">backgroundImages</span><span class="p">[</span><span class="nx">sectionIndex</span><span class="p">];</span>
+                
+                <span class="c1">// Remove active class from all backgrounds</span>
+                <span class="nx">backgroundImages</span><span class="p">.</span><span class="nx">forEach</span><span class="p">(</span><span class="nx">bg</span> <span class="o">=&gt;</span> <span class="nx">bg</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">remove</span><span class="p">(</span><span class="dl">'</span><span class="s1">active</span><span class="dl">'</span><span class="p">));</span>
+                
+                <span class="c1">// Activate current background</span>
+                <span class="k">if</span> <span class="p">(</span><span class="nx">currentBg</span><span class="p">)</span> <span class="p">{</span>
+                    <span class="nx">currentBg</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="dl">'</span><span class="s1">active</span><span class="dl">'</span><span class="p">);</span>
+                <span class="p">}</span>
+            <span class="p">}</span>
+        <span class="p">});</span>
+    <span class="p">},</span> <span class="p">{</span>
+        <span class="na">root</span><span class="p">:</span> <span class="kc">null</span><span class="p">,</span>
+        <span class="na">rootMargin</span><span class="p">:</span> <span class="dl">'</span><span class="s1">0px</span><span class="dl">'</span><span class="p">,</span>
+        <span class="na">threshold</span><span class="p">:</span> <span class="mf">0.5</span> <span class="c1">// Trigger when 50% of section is visible</span>
+    <span class="p">});</span>
+
+    <span class="c1">// Observe all content sections</span>
+    <span class="nx">contentSections</span><span class="p">.</span><span class="nx">forEach</span><span class="p">(</span><span class="nx">section</span> <span class="o">=&gt;</span> <span class="p">{</span>
+        <span class="nx">observer</span><span class="p">.</span><span class="nx">observe</span><span class="p">(</span><span class="nx">section</span><span class="p">);</span>
+    <span class="p">});</span>
+<span class="p">});</span>
+</code></pre></div></div>
+
+<p><strong>Why This Approach Works:</strong></p>
+<ul>
+  <li><strong>Performance:</strong> Uses CSS transforms and opacity (GPU-accelerated)</li>
+  <li><strong>Smooth:</strong> Intersection Observer prevents janky scroll events</li>
+  <li><strong>Flexible:</strong> Easy to add/remove background images</li>
+  <li><strong>Accessible:</strong> Doesn’t interfere with screen readers</li>
+</ul>
+
+<h3 id="hosting-with-github-pages">Hosting with GitHub Pages</h3>
+<p>This part was actually smooth. After pushing my code to a (username).github.io repo, GitHub automatically built and deployed it. Neat!</p>
+
+<h3 id="final-touches--lessons-learned">Final Touches &amp; Lessons Learned</h3>
+<p>Before launching, I:</p>
+<ul>
+  <li>Ran everything through Lighthouse for performance/accessibility checks.</li>
+  <li>Wrote alt text for every image (because ✨ inclusive design ✨).</li>
+  <li>Added basic SEO: <meta /> tags, social link previews, and good titles.</li>
+</ul>
+
+<h4 id="things-i-learned">Things I learned:</h4>
+<ul>
+  <li>Jekyll is powerful but not super beginner-friendly.</li>
+  <li>Don’t edit _site/. It’s like editing your build/ folder in React.</li>
+  <li>Test on multiple browsers. Rendering quirks are real.</li>
+  <li>GitHub Pages is free hosting magic.</li>
+  <li>Sometimes it’s easier to delete a broken feature than fix it.</li>
+  <li>CSS inheritance can be really unintuitive, especially across nested sections</li>
+  <li>Z-index bugs are often not bugs, just misunderstood stacking contexts</li>
+</ul>
+
+<h4 id="writing-clean-html-is-still-a-superpower">Writing clean HTML is still a superpower</h4>
+<ul>
+  <li>You don’t need React to make something look and feel modern</li>
+</ul>
+
+<h3 id="whats-next">What’s Next?</h3>
+<p>Maybe light/dark mode. Maybe I’ll embed a cat cam. Or maybe I’ll neglect the website and go on to check off other items on my bucket list. Who knows?</p>
+
+<p>For now, I’m just happy this site exists. It’s like my digital living room - neat, cozy, with just a touch of chaos ❤️</p>
+
+<h3 id="thats-it">That’s it!</h3>
+<p>Thanks for reading! (I totally didn’t get lazy midway and shorten the technical deep dive part, but) If you are building something similar and would love to share with me, please don’t hesitate to contact me through the channels listed on my homepage! I’d love to see your work blooms :)</p>
+
+
+			<div class="author">
+				
+				
+				<div class="square-image" style="background-image: url('/2025')"></div>
+				<p class="blurb"></p>
+			</div>
+
+			<div class="blog-navigation">
+				
+					<a class="prev" href="/2025/friendship/health/2016/08/12/health/">&laquo; Health effects of friendship</a>
+				
+				
+			</div>
+
+
+			
+		</div>
+	</div>
+</section> -->
+
+
+<!-- ---
+layout: default
+--- -->
+
+<article class="blog-post">
+    <div class="blog-post-container">
+        <!-- Blog post header -->
+        <header class="blog-post-header">
+            <div class="blog-post-meta">
+                <time datetime="2025-07-22T00:00:00+00:00">July 22, 2025</time>
+                
+                    <div class="blog-post-categories">
+                        
+                            <span class="category-tag">tech</span>
+                        
+                    </div>
+                
+            </div>
+            
+            <h1 class="blog-post-title editable">How I made this personal website (and only cried a little)</h1>
+            
+            
+                <p class="blog-post-description subtext editable">From Jekyll setup nightmares to multi-image background fades - a technical deep dive into building my first personal website</p>
+            
+            
+            
+        </header>
+
+        <!-- Featured image (if exists) -->
+        
+
+        <!-- Blog post content -->
+        <div class="blog-post-content text-container">
+            <p>Vancouver, BC</p>
+
+<p>Cheers to my ✨ first ever ✨ blog post! I’m normally not a blogger, as I much prefer journaling to myself. Nevertheless, I’d love a place to yap about things I’m excited about, so welcome aboard!</p>
+
+<p>I recently launched my personal website (yay!), and what started as “just a simple online portfolio to learn React” ended up being one of the most unexpectedly rewarding (and humbling) projects I’ve done (although I didn’t use React to build this at all). I thought I’d write up a behind-the-scenes look at how I built it: what worked, what didn’t, and the little things I learned along the way.</p>
+
+<h3 id="my-approach-pragmatic-over-perfect">My Approach: Pragmatic Over Perfect</h3>
+
+<p>I’ve attempted building my personal websites many times in the past; none of them succeeded. I think the reason is I could not get pass the aesthetic barrier. Starting a website anew, without any .css classes, and having to figure out all the rigorous styling while looking at the scrappy, ugly website? I’d rather die.</p>
+
+<p>But one of my biggest summer goals was to build a personal website that I’d be happy about. So, instead of getting lost in the weeds of learning every shiny new framework, I set some strict criteria:</p>
+
+<ol>
+  <li><strong>Low learning curve:</strong> I wanted to focus on content, not fighting tools</li>
+  <li><strong>Fast deployment:</strong> From code to live site within a day</li>
+  <li><strong>Templated-first:</strong> Beautiful design from the beginning</li>
+  <li><strong>Free hosting service:</strong> I’m broke, sue me</li>
+  <li><strong>Future upscale:</strong> Could scale up later without rebuilding from scratch, in case I decide to revamp the website with React, Tailwind CSS, or other fancy tech stacks</li>
+</ol>
+
+<p>After digging around, I landed on <strong>Jekyll + GitHub Pages</strong>! Static site generation with free hosting? Sold. And look at what I’ve built!</p>
+
+<p><strong>Theme Used:</strong> <a href="https://github.com/CloudCannon/frisco-jekyll-template">Jekyll Frisco</a> - clean, minimal, and mobile-responsive out of the box.</p>
+
+<h3 id="setup-hell-when-ruby-versions-attack">Setup Hell: When Ruby Versions Attack</h3>
+
+<p>Setting up Jekyll on macOS was… an ordeal. What was supposed to be as simple as:</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>brew install ruby
+gem install bundler jekyll
+bundle install
+bundle exec jekyll serve
+</code></pre></div></div>
+
+<p>quickly spiraled into a rabbit hole of version mismatches.</p>
+
+<p>The original template I used relied on an older version of Bundler (1.16.4), which didn’t play nicely with the latest version of Ruby installed via Homebrew (at the time, Ruby 3.4.x). Some gems in the theme had deprecated dependencies, and the Gemfile.lock didn’t align with modern Ruby standards.</p>
+
+<p>To fix this, I decided to downgrade Ruby to a more compatible version, using rbenv:</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>brew install rbenv
+rbenv install 3.2.2
+rbenv global 3.2.2
+</code></pre></div></div>
+
+<p>Then I configured my shell to use rbenv:</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>echo 'eval "$(rbenv init - zsh)"' &gt;&gt; ~/.zshrc
+source ~/.zshrc
+</code></pre></div></div>
+
+<p>However, things still weren’t smooth. Even though I specified Ruby 3.2.2, running <code class="highlighter-rouge">ruby -v</code> showed 2.6.10, which turned out to be the macOS system Ruby. This meant that my shell wasn’t actually using the rbenv version yet, which explained why installing gems required <code class="highlighter-rouge">sudo</code>. This is a big no-no, since modifying system Ruby can break macOS.</p>
+
+<p>After troubleshooting, I realized I hadn’t fully initialized rbenv in my terminal session. Once I sourced my shell config properly and verified with <code class="highlighter-rouge">which ruby</code> that I was indeed using the rbenv Ruby path, things started working.</p>
+
+<p>But of course, another issue popped up: Bundler version mismatches. The system had Bundler 2.6.x, which was incompatible with the Ruby version I was now using (2.7.8 at one point due to a misconfigured global version). When I ran <code class="highlighter-rouge">gem install bundler</code>, I got:</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>The last version of bundler (&gt;= 0) to support your Ruby &amp; RubyGems was 2.4.22. Try installing it with `gem install bundler -v 2.4.22`
+
+bundler requires Ruby version &gt;= 3.1.0. The current ruby version is 2.7.8.225.
+</code></pre></div></div>
+
+<p>to which, I only had to install the correct Bundler version as stated in the error message.</p>
+
+<p>Finally, I was able to run <code class="highlighter-rouge">bundle install</code> to set up the specific gems my Jekyll theme needs. After that, <code class="highlighter-rouge">bundle exec jekyll serve</code> spun up the local server without issue!</p>
+
+<p>Honestly, the setup caused the most headache, and is also the most demotivated part for me. Once I got through this phase, playing around with the theme and personalized it to my liking was such a fun journey!</p>
+
+<h3 id="design-philosophy-template--personality">Design Philosophy: Template + Personality</h3>
+
+<p>I kept what worked and completely modified what didn’t:</p>
+<h4 id="-what-i-kept">✅ What I Kept:</h4>
+<ul>
+  <li>Hero sections with full-screen backgrounds</li>
+  <li>Smooth CSS transitions and fade effects</li>
+  <li>Vertical scrolling structure with fixed navigation</li>
+  <li>Mobile-responsive grid system</li>
+</ul>
+
+<h4 id="-what-i-changed">🔧 What I Changed:</h4>
+<ul>
+  <li>Content structure: Added dedicated About, Projects, and Blog sections</li>
+  <li>Navigation: Simplified menu with better mobile UX</li>
+</ul>
+
+<h4 id="-what-i-removed">💀 What I Removed:</h4>
+<ul>
+  <li>Template branding and placeholder content</li>
+  <li>Bloated CSS - I trimmed ~30% of unused styles</li>
+</ul>
+
+<p>BIG tip: Do not edit files in the _site directory! That folder gets auto-generated every time you build. Learned that the hard way :( Also, since these _site files are the ones actually being rendered (not the files you make changes on), be careful with the filepaths!</p>
+
+<h3 id="technical-deep-dive-multi-image-background-fade-system">Technical Deep Dive: Multi-Image Background Fade System</h3>
+
+<p>The coolest feature I implemented was a dynamic background system that changes images as you scroll through sections. Here’s how it works:</p>
+
+<h4 id="html-structure">HTML Structure:</h4>
+
+<div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;div</span> <span class="na">class=</span><span class="s">"background-fade-container"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;div</span> <span class="na">class=</span><span class="s">"background-fade-image active"</span> <span class="na">style=</span><span class="s">"background-image: url('../images/about-1.jpeg');"</span> <span class="na">id=</span><span class="s">"bg-1"</span><span class="nt">&gt;&lt;/div&gt;</span>
+    <span class="nt">&lt;div</span> <span class="na">class=</span><span class="s">"background-fade-image"</span> <span class="na">style=</span><span class="s">"background-image: url('../images/about-2.jpeg');"</span> <span class="na">id=</span><span class="s">"bg-2"</span><span class="nt">&gt;&lt;/div&gt;</span>
+    <span class="nt">&lt;div</span> <span class="na">class=</span><span class="s">"background-fade-image"</span> <span class="na">style=</span><span class="s">"background-image: url('../images/about-3.jpg');"</span> <span class="na">id=</span><span class="s">"bg-3"</span><span class="nt">&gt;&lt;/div&gt;</span>
+    <span class="c">&lt;!-- More background images... --&gt;</span>
+<span class="nt">&lt;/div&gt;</span>
+
+<span class="nt">&lt;section</span> <span class="na">class=</span><span class="s">"hero"</span> <span class="na">id=</span><span class="s">"section-1"</span><span class="nt">&gt;</span>
+    <span class="c">&lt;!-- Content --&gt;</span>
+<span class="nt">&lt;/section&gt;</span>
+<span class="nt">&lt;section</span> <span class="na">class=</span><span class="s">"hero"</span> <span class="na">id=</span><span class="s">"section-2"</span><span class="nt">&gt;</span>
+    <span class="c">&lt;!-- Content --&gt;</span>
+<span class="nt">&lt;/section&gt;</span>
+</code></pre></div></div>
+
+<h4 id="css-implementation">CSS Implementation:</h4>
+
+<div class="language-css highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">.background-fade-container</span> <span class="p">{</span>
+    <span class="nl">position</span><span class="p">:</span> <span class="nb">fixed</span><span class="p">;</span>
+    <span class="nl">top</span><span class="p">:</span> <span class="m">0</span><span class="p">;</span>
+    <span class="nl">left</span><span class="p">:</span> <span class="m">0</span><span class="p">;</span>
+    <span class="nl">width</span><span class="p">:</span> <span class="m">100vw</span><span class="p">;</span>
+    <span class="nl">height</span><span class="p">:</span> <span class="m">100vh</span><span class="p">;</span>
+    <span class="nl">z-index</span><span class="p">:</span> <span class="m">-1</span><span class="p">;</span> <span class="c">/* Behind all content */</span>
+    <span class="nl">overflow</span><span class="p">:</span> <span class="nb">hidden</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="nc">.background-fade-image</span> <span class="p">{</span>
+    <span class="nl">position</span><span class="p">:</span> <span class="nb">absolute</span><span class="p">;</span>
+    <span class="nl">top</span><span class="p">:</span> <span class="m">0</span><span class="p">;</span>
+    <span class="nl">left</span><span class="p">:</span> <span class="m">0</span><span class="p">;</span>
+    <span class="nl">width</span><span class="p">:</span> <span class="m">100%</span><span class="p">;</span>
+    <span class="nl">height</span><span class="p">:</span> <span class="m">100%</span><span class="p">;</span>
+    <span class="nl">background-size</span><span class="p">:</span> <span class="n">cover</span><span class="p">;</span>
+    <span class="nl">background-position</span><span class="p">:</span> <span class="nb">center</span><span class="p">;</span>
+    <span class="nl">opacity</span><span class="p">:</span> <span class="m">0</span><span class="p">;</span> <span class="c">/* Hidden by default */</span>
+    <span class="nl">transition</span><span class="p">:</span> <span class="n">opacity</span> <span class="m">0.7s</span> <span class="n">ease-in-out</span><span class="p">;</span>
+    <span class="py">will-change</span><span class="p">:</span> <span class="n">opacity</span><span class="p">;</span> <span class="c">/* Performance hint */</span>
+<span class="p">}</span>
+
+<span class="nc">.background-fade-image.active</span> <span class="p">{</span>
+    <span class="nl">opacity</span><span class="p">:</span> <span class="m">1</span><span class="p">;</span> <span class="c">/* Show active background */</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h4 id="javascript-magic">JavaScript Magic:</h4>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">document</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="dl">'</span><span class="s1">DOMContentLoaded</span><span class="dl">'</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="nx">contentSections</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">querySelectorAll</span><span class="p">(</span><span class="dl">'</span><span class="s1">.hero</span><span class="dl">'</span><span class="p">);</span>
+    <span class="kd">const</span> <span class="nx">backgroundImages</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">querySelectorAll</span><span class="p">(</span><span class="dl">'</span><span class="s1">.background-fade-image</span><span class="dl">'</span><span class="p">);</span>
+
+    <span class="kd">const</span> <span class="nx">observer</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">IntersectionObserver</span><span class="p">((</span><span class="nx">entries</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+        <span class="nx">entries</span><span class="p">.</span><span class="nx">forEach</span><span class="p">(</span><span class="nx">entry</span> <span class="o">=&gt;</span> <span class="p">{</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nx">entry</span><span class="p">.</span><span class="nx">isIntersecting</span><span class="p">)</span> <span class="p">{</span>
+                <span class="kd">const</span> <span class="nx">sectionIndex</span> <span class="o">=</span> <span class="nb">Array</span><span class="p">.</span><span class="k">from</span><span class="p">(</span><span class="nx">contentSections</span><span class="p">).</span><span class="nx">indexOf</span><span class="p">(</span><span class="nx">entry</span><span class="p">.</span><span class="nx">target</span><span class="p">);</span>
+                <span class="kd">const</span> <span class="nx">currentBg</span> <span class="o">=</span> <span class="nx">backgroundImages</span><span class="p">[</span><span class="nx">sectionIndex</span><span class="p">];</span>
+                
+                <span class="c1">// Remove active class from all backgrounds</span>
+                <span class="nx">backgroundImages</span><span class="p">.</span><span class="nx">forEach</span><span class="p">(</span><span class="nx">bg</span> <span class="o">=&gt;</span> <span class="nx">bg</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">remove</span><span class="p">(</span><span class="dl">'</span><span class="s1">active</span><span class="dl">'</span><span class="p">));</span>
+                
+                <span class="c1">// Activate current background</span>
+                <span class="k">if</span> <span class="p">(</span><span class="nx">currentBg</span><span class="p">)</span> <span class="p">{</span>
+                    <span class="nx">currentBg</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="dl">'</span><span class="s1">active</span><span class="dl">'</span><span class="p">);</span>
+                <span class="p">}</span>
+            <span class="p">}</span>
+        <span class="p">});</span>
+    <span class="p">},</span> <span class="p">{</span>
+        <span class="na">root</span><span class="p">:</span> <span class="kc">null</span><span class="p">,</span>
+        <span class="na">rootMargin</span><span class="p">:</span> <span class="dl">'</span><span class="s1">0px</span><span class="dl">'</span><span class="p">,</span>
+        <span class="na">threshold</span><span class="p">:</span> <span class="mf">0.5</span> <span class="c1">// Trigger when 50% of section is visible</span>
+    <span class="p">});</span>
+
+    <span class="c1">// Observe all content sections</span>
+    <span class="nx">contentSections</span><span class="p">.</span><span class="nx">forEach</span><span class="p">(</span><span class="nx">section</span> <span class="o">=&gt;</span> <span class="p">{</span>
+        <span class="nx">observer</span><span class="p">.</span><span class="nx">observe</span><span class="p">(</span><span class="nx">section</span><span class="p">);</span>
+    <span class="p">});</span>
+<span class="p">});</span>
+</code></pre></div></div>
+
+<p><strong>Why This Approach Works:</strong></p>
+<ul>
+  <li><strong>Performance:</strong> Uses CSS transforms and opacity (GPU-accelerated)</li>
+  <li><strong>Smooth:</strong> Intersection Observer prevents janky scroll events</li>
+  <li><strong>Flexible:</strong> Easy to add/remove background images</li>
+  <li><strong>Accessible:</strong> Doesn’t interfere with screen readers</li>
+</ul>
+
+<h3 id="hosting-with-github-pages">Hosting with GitHub Pages</h3>
+<p>This part was actually smooth. After pushing my code to a (username).github.io repo, GitHub automatically built and deployed it. Neat!</p>
+
+<h3 id="final-touches--lessons-learned">Final Touches &amp; Lessons Learned</h3>
+<p>Before launching, I:</p>
+<ul>
+  <li>Ran everything through Lighthouse for performance/accessibility checks.</li>
+  <li>Wrote alt text for every image (because ✨ inclusive design ✨).</li>
+  <li>Added basic SEO: <meta /> tags, social link previews, and good titles.</li>
+</ul>
+
+<h4 id="things-i-learned">Things I learned:</h4>
+<ul>
+  <li>Jekyll is powerful but not super beginner-friendly.</li>
+  <li>Don’t edit _site/. It’s like editing your build/ folder in React.</li>
+  <li>Test on multiple browsers. Rendering quirks are real.</li>
+  <li>GitHub Pages is free hosting magic.</li>
+  <li>Sometimes it’s easier to delete a broken feature than fix it.</li>
+  <li>CSS inheritance can be really unintuitive, especially across nested sections</li>
+  <li>Z-index bugs are often not bugs, just misunderstood stacking contexts</li>
+</ul>
+
+<h4 id="writing-clean-html-is-still-a-superpower">Writing clean HTML is still a superpower</h4>
+<ul>
+  <li>You don’t need React to make something look and feel modern</li>
+</ul>
+
+<h3 id="whats-next">What’s Next?</h3>
+<p>Maybe light/dark mode. Maybe I’ll embed a cat cam. Or maybe I’ll neglect the website and go on to check off other items on my bucket list. Who knows?</p>
+
+<p>For now, I’m just happy this site exists. It’s like my digital living room - neat, cozy, with just a touch of chaos ❤️</p>
+
+<h3 id="thats-it">That’s it!</h3>
+<p>Thanks for reading! (I totally didn’t get lazy midway and shorten the technical deep dive part, but) If you are building something similar and would love to share with me, please don’t hesitate to contact me through the channels listed on my homepage! I’d love to see your work blooms :)</p>
+
+        </div>
+
+        <!-- Blog post footer -->
+        <footer class="blog-post-footer">
+            <div class="blog-post-navigation">
+                
+                    <a class="prev-post" href="/2025/friendship/health/2016/08/12/health/">
+                        <span class="nav-label">← Previous Post</span>
+                        <span class="nav-title">Health effects of friendship</span>
+                    </a>
+                
+                
+                
+            </div>
+            
+            <div class="back-to-blog">
+                <a href="/2025/blog/">← Back to all posts</a>
+            </div>
+        </footer>
+    </div>
+</article>
+
+<style>
+    .blog-post {
+        min-height: 100vh;
+        padding: 120px 0 60px; /* Increased padding-top for header */
+        background: #ffffff;
+        font-family: 'Lato', sans-serif;
+    }
+
+    .blog-post-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .blog-post-header {
+        margin-bottom: 40px;
+        text-align: center;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 30px;
+    }
+
+    .blog-post-meta {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
+
+    .blog-post-meta time {
+        color: #666;
+        font-size: 14px;
+        font-weight: 500;
+        font-family: 'Lato', sans-serif;
+    }
+
+    .blog-post-categories {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .category-tag {
+        background: #e8f5e8;
+        color: #4CAF50;
+        padding: 4px 12px;
+        border-radius: 16px;
+        font-size: 12px;
+        font-weight: 500;
+        text-transform: capitalize;
+        font-family: 'Lato', sans-serif;
+    }
+
+    .blog-post-title.editable {
+        margin: 0 0 15px 0;
+        line-height: 1.2;
+        font-family: 'Lato', sans-serif;
+    }
+
+    .blog-post-description.subtext {
+        font-style: italic;
+        margin: 0 0 15px 0;
+        font-family: 'Lato', sans-serif;
+    }
+
+    .blog-post-author {
+        color: #888;
+        font-size: 14px;
+        font-family: 'Lato', sans-serif;
+    }
+
+    .blog-post-featured-image {
+        margin: 0 0 40px 0;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .blog-post-featured-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .blog-post-content.text-container {
+        margin-bottom: 60px;
+        font-family: 'Lato', sans-serif;
+    }
+
+    .blog-post-content.text-container * {
+        font-family: 'Lato', sans-serif;
+    }
+
+    .blog-post-content h2 {
+        border-bottom: 2px solid #4CAF50;
+        padding-bottom: 10px;
+        margin-top: 2em;
+        font-family: 'Lato', sans-serif;
+    }
+
+    .blog-post-content h3 {
+        color: #4CAF50;
+        margin-top: 2em;
+        font-family: 'Lato', sans-serif;
+    }
+
+    .blog-post-content blockquote {
+        border-left: 4px solid #4CAF50;
+        padding-left: 20px;
+        margin: 2em 0;
+        font-style: italic;
+        color: #666;
+        background: #f9f9f9;
+        padding: 20px;
+        border-radius: 0 8px 8px 0;
+        font-family: 'Lato', sans-serif;
+    }
+
+    .blog-post-content pre {
+        background: #f8f8f8;
+        border: 1px solid #e1e1e1;
+        border-radius: 8px;
+        padding: 20px;
+        overflow-x: auto;
+        margin: 2em 0;
+        font-size: 0.9rem;
+        font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    }
+
+    .blog-post-content code {
+        background: #f4f4f4;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.9em;
+        color: #e91e63;
+        font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    }
+
+    .blog-post-content pre code {
+        background: none;
+        padding: 0;
+        color: inherit;
+        font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    }
+
+    .blog-post-content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 2em 0;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .blog-post-footer {
+        border-top: 1px solid #eee;
+        padding-top: 40px;
+        margin-top: 40px;
+        font-family: 'Lato', sans-serif;
+    }
+
+    .blog-post-navigation {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin-bottom: 30px;
+    }
+
+    .prev-post,
+    .next-post {
+        text-decoration: none;
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid #eee;
+        transition: all 0.3s ease;
+        display: block;
+        color: inherit;
+        font-family: 'Lato', sans-serif;
+    }
+
+    .prev-post:hover,
+    .next-post:hover {
+        border-color: #4CAF50;
+        box-shadow: 0 2px 10px rgba(76, 175, 80, 0.1);
+        transform: translateY(-2px);
+    }
+
+    .next-post {
+        text-align: right;
+    }
+
+    .nav-label {
+        display: block;
+        font-size: 0.9rem;
+        color: #666;
+        margin-bottom: 5px;
+        font-weight: 500;
+        font-family: 'Lato', sans-serif;
+    }
+
+    .nav-title {
+        display: block;
+        font-weight: 600;
+        font-size: 1rem;
+        font-family: 'Lato', sans-serif;
+    }
+
+    .back-to-blog {
+        text-align: center;
+    }
+
+    .back-to-blog a {
+        color: #4CAF50;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s ease;
+        font-family: 'Lato', sans-serif;
+    }
+
+    .back-to-blog a:hover {
+        color: #45a049;
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+        .blog-post {
+            padding: 80px 0 40px;
+        }
+
+        .blog-post-container {
+            padding: 0 15px;
+        }
+
+        .blog-post-meta {
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .blog-post-navigation {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .next-post {
+            text-align: left;
+        }
+    }
+</style>
+
+
+		<!-- <footer>
+			<div class="container">
+				<p class="editor-link"><a href="cloudcannon:collections/_data/footer.yml" class="btn"><strong>&#9998;</strong> Edit footer</a></p>
+				<ul class="footer-left-links">
+					
+						<li>
+							<a  href="/2025/" >
+								
+								Home
+							</a>
+						</li>
+					
+						<li>
+							<a  href="/2025/blog/" >
+								
+								Blog
+							</a>
+						</li>
+					
+						<li>
+							<a  href="/2025/about/" >
+								
+								About
+							</a>
+						</li>
+					
+						<li>
+							<a  href="/2025/contact/" >
+								
+								Contact
+							</a>
+						</li>
+					
+				</ul>
+				<ul class="footer-right-links">
+					
+						<li>
+							<a target="_blank" href="https://facebook.com/cloudcannon" class="facebook-icon">
+								
+		<svg fill="#000000" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M19,4V7H17A1,1 0 0,0 16,8V10H19V13H16V20H13V13H11V10H13V7.5C13,5.56 14.57,4 16.5,4M20,2H4A2,2 0 0,0 2,4V20A2,2 0 0,0 4,22H20A2,2 0 0,0 22,20V4C22,2.89 21.1,2 20,2Z" /></svg>
+	
+
+								
+							</a>
+						</li>
+					
+						<li>
+							<a target="_blank" href="https://twitter.com/cloudcannon" class="twitter-icon">
+								
+		<svg fill="#000000" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M22.46,6C21.69,6.35 20.86,6.58 20,6.69C20.88,6.16 21.56,5.32 21.88,4.31C21.05,4.81 20.13,5.16 19.16,5.36C18.37,4.5 17.26,4 16,4C13.65,4 11.73,5.92 11.73,8.29C11.73,8.63 11.77,8.96 11.84,9.27C8.28,9.09 5.11,7.38 3,4.79C2.63,5.42 2.42,6.16 2.42,6.94C2.42,8.43 3.17,9.75 4.33,10.5C3.62,10.5 2.96,10.3 2.38,10C2.38,10 2.38,10 2.38,10.03C2.38,12.11 3.86,13.85 5.82,14.24C5.46,14.34 5.08,14.39 4.69,14.39C4.42,14.39 4.15,14.36 3.89,14.31C4.43,16 6,17.26 7.89,17.29C6.43,18.45 4.58,19.13 2.56,19.13C2.22,19.13 1.88,19.11 1.54,19.07C3.44,20.29 5.7,21 8.12,21C16,21 20.33,14.46 20.33,8.79C20.33,8.6 20.33,8.42 20.32,8.23C21.16,7.63 21.88,6.87 22.46,6Z" /></svg>
+	
+
+								
+							</a>
+						</li>
+					
+						<li>
+							<a target="_blank" href="https://youtube.com/c/cloudcannon" class="youtube-icon">
+								
+		<svg fill="#000000" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M10,16.5V7.5L16,12M20,4.4C19.4,4.2 15.7,4 12,4C8.3,4 4.6,4.19 4,4.38C2.44,4.9 2,8.4 2,12C2,15.59 2.44,19.1 4,19.61C4.6,19.81 8.3,20 12,20C15.7,20 19.4,19.81 20,19.61C21.56,19.1 22,15.59 22,12C22,8.4 21.56,4.91 20,4.4Z" /></svg>
+	
+
+								
+							</a>
+						</li>
+					
+						<li>
+							<a target="_blank" href="https://instagram.com/" class="instagram-icon">
+								
+		<svg fill="#000000" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M7.6,4A3.6,3.6 0 0,0 4,7.6V16.4C4,18.39 5.61,20 7.6,20H16.4A3.6,3.6 0 0,0 20,16.4V7.6C20,5.61 18.39,4 16.4,4H7.6M17.25,5.5A1.25,1.25 0 0,1 18.5,6.75A1.25,1.25 0 0,1 17.25,8A1.25,1.25 0 0,1 16,6.75A1.25,1.25 0 0,1 17.25,5.5M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9Z" /></svg>
+	
+
+								
+							</a>
+						</li>
+					
+						<li>
+							<a  href="/2025/feed.xml" class="rss-icon">
+								
+		<svg fill="#000000" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><circle cx="6.18" cy="17.82" r="2.18"/><path d="M4 4.44v2.83c7.03 0 12.73 5.7 12.73 12.73h2.83c0-8.59-6.97-15.56-15.56-15.56zm0 5.66v2.83c3.9 0 7.07 3.17 7.07 7.07h2.83c0-5.47-4.43-9.9-9.9-9.9z"/></svg>
+	
+
+								
+							</a>
+						</li>
+					
+				</ul>
+				<p class="copyright">
+					<a href="https://cloudcannon.com/">
+						Template by CloudCannon
+					</a>
+				</p>
+			</div>
+		</footer> -->
+
+		<script src="//ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
+		<script src="/2025/js/main.js"></script>
+		<button id="backToTop" title="Back to top">&#8679;</button>
+		<script>
+			document.getElementById("backToTop").addEventListener("click", function () {
+				window.scrollTo({ top: 0, behavior: "smooth" });
+			});
+		</script>
+	<a href="/" style="position:fixed;left:16px;bottom:16px;z-index:2147483647;padding:10px 16px;border-radius:999px;background:#1d1d1f;color:#fff;font:500 13px/1.2 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)">You’re in 2025 · Back to the present →</a>
+</body>
+</html>
