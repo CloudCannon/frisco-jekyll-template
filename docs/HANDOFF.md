@@ -68,6 +68,7 @@ The README has the file layout. A few things it leaves out:
 19. **Time machine:** inspired by brittanychiang.com's "Click to time travel". I offered three designs (a clock with a list, a pixel hourglass, a rolling year); **Vi picked the rolling year** and asked how it handles several versions (section 4).
 20. **Launch:** Vi's last edits to the 2025 site were committed (`d0e1ea1`), the 2025 site was frozen into `/2025/`, and the redesign moved to the root.
 21. **The room is on hold.** Vi isn't satisfied with it yet, so `ROOM_READY = false`: the About me button, and any link into the room, shows a "Coming soon!" bubble instead of opening it. `room/` is still deployed but nothing links to it. Set `ROOM_READY = true` to bring it back.
+24. **The room is live (2026-12-07, branch `room-v1`).** Vi asked for About me to open a "best experience" dialog instead of "Coming soon!", then an orange circle into the room. About me opens `#tips` ("For the best experience": power saving off, sound on, a laptop or desktop; **Let's go!**); Let's go! grows an orange (`--hot`) circle from the button and opens `room/#door` in the same tab. The room's ways out come back to `#p-about` with a `sessionStorage` flag (`vi-room-back`), and the circle shrinks into About me. The old portal (`#portal`, the black veil and the crack of light) is gone. `ROOM_READY = true`; false still brings back "Coming soon!". `room/index.html` is the room project's `--site` build (README, "Update the room"). Check: `tools/check-room-entry.mjs` (serve the repo on :5179 first).
 22. **Tab title and icon.** The tab title is "Vi Do", and the tab icon is an orange mountain range (two rugged ridges with snowy summits): `assets/favicon.svg`, with `assets/favicon-32.png` for browsers without SVG tab icons. Vi tried green as the page accent too, but kept orange.
 23. **Phone type scale.** At 390px the desktop sizes read too big (the intro filled the first screen, a work description filled a whole screen). Below 640px the intro is 17px, work descriptions 16px, card titles 24px, section titles 30px, project titles 21px and trail text 14–17px; the page is about 14% shorter on a phone. Below 760px the pinned year strip is solid with a blur, so text no longer shows through it.
 24. **Trail markers follow the scroll on phones.** Phones have no hover, so below 760px (and on any touch-only screen) the `TRAIL` module lights the Other involvements marker of the role crossing 45% of the screen height, in the same orange as the desktop hover. Nothing is lit before the trail reaches that line or after it has passed.
@@ -104,7 +105,7 @@ The README has the file layout. A few things it leaves out:
    - Logo sources: NVIDIA and HubSpot from Simple Icons, Mastercard from SVG Logos (both CC0); Wealthsimple, Mercury and Sanofi from their own websites; UBC's crest from Wikimedia Commons (public domain). Only path data and fill colors were kept.
 4. **Other involvements** (`renderOthers()`): a card with the title and the date range on the left, and the trail on the right. Each stop shows dates, organization, role and a short description.
 5. **Projects:** rows with the event and any award; hovering a linked row slides in a solid fill and shows ↗.
-6. **Off the clock:** the "About me →" door button. While `ROOM_READY` is false it shows a "Coming soon!" bubble (`soon()`) instead of opening the door.
+6. **Off the clock:** the "About me →" door button. It opens the tips dialog (`openTips()`), whose Let's go! leads into the room (`wipeTo()`). While `ROOM_READY` is false it shows a "Coming soon!" bubble (`soon()`) instead.
 7. **Footer card:** links (GitHub, LinkedIn, Résumé, email), "Best viewed on a laptop" and the map credit.
 8. **Time machine** (`TM`, `VERSIONS`): see below.
 
@@ -137,7 +138,7 @@ The README has the file layout. A few things it leaves out:
 
 **Transitions**
 - **Theme:** the View Transitions API, with a circle wiping out from the button.
-- **About me:** a black veil, then a glowing line, then the "door" clip-path opens onto a gradient card in the room's colors. The card links to `room/#door`.
+- **About me:** the tips dialog fades in; Let's go! grows an orange circle from the button (750 ms, the theme wipe's easing) and opens `room/#door`. Coming back, the page starts orange and the circle shrinks into About me (600 ms). Reduced motion: no circle either way.
 
 **Accessibility:** both themes and `prefers-reduced-motion` are handled, and every control has focus states and aria labels. The time machine is `inert` while hidden.
 
@@ -147,27 +148,7 @@ The README has the file layout. A few things it leaves out:
 
 ## 5. Room (`room/index.html`): how it works
 
-**Views**
-- The page has three views: `#portfolio` (an **older** portfolio, now redundant), `#door` (a painted hallway with "Vi's room / gõ cửa nha" on the door and a "xin chào" mat) and `#room` (first person).
-- At boot, `location.hash` of `door` or `room` opens that view directly. **Visiting `/room/` with no hash shows the old portfolio view**, which still has placeholder content (`you@email.com`, a placeholder Résumé, a `#` LinkedIn). See section 7.
-- Exits go back to the page's own portfolio view.
-
-**Content and config** (plain JS objects near the top; the comments explain every field)
-- `EXPERIENCE[]`: used by the old portfolio view.
-- `ROOM = { w: 4, d: 5, h: 2.7, spawn, spawnYaw, reach }`: units are meters.
-- `OBJECTS[]`: touchable hobbies. Fields: `id, name, hobby, model, pos [x,y,z], rot, blurb, list, tags, link {url,label} | {soon:true,label}`, and `action: 'exit' | 'theme'`. An object can also use `image` + `size` for a flat painted cut-out. **To add a hobby, copy a line. To remove one, delete its line.**
-- Current objects: door, light switch, laptop, Arduino, notebook (blog), guitar, climbing shoes, mood board, bike, hiking pack, easel, nón lá, cat (`[Cat name]`), yarn, bread.
-- `SCENERY[]`: things you can't touch. `MODELS{}`: each model is a function that builds its object from primitives.
-
-**Engine**
-- Three.js r128 from cdnjs. WASD/arrows to walk, drag or arrow keys to look, a joystick plus a Touch button on touch screens.
-- A reticle with name labels, a painted SVG hand that reaches toward the target, and info panels. The HUD counts "Found x of 13". The light switch toggles day and night. Footsteps and sound are Web Audio, with a mute toggle.
-
-**Post pipeline:** HDR render with depth → structure tensor → anisotropic Kuwahara with a detail-aware radius → temporal accumulation → OIL pass (bristle height, impasto light) → composite (bloom, vibrance, haze, split tone, paper, vignette). `LOOK` holds the day/night settings.
-
-**Known gaps**
-- Models are primitive-based. The biggest quality jump would come from real models (Blender, bevels, baked lighting, textures, glTF).
-- The old portfolio view duplicates the homepage. The plan is to remove it, open the hallway by default, and send "Back" to `../`.
+`room/index.html` is the room project's `--site` build (Vi's Room, built from `vi-room-handoff/site`; its own `HANDOFF.md` is the source of truth). It opens on the hill (`#door`), through the door into the room (`#inside` goes straight in). `/room/` with no hash goes to the hill, so the room project's old built-in portfolio view is never shown. "← Portfolio", Esc on the hill and the laptop's "Wanna see my portfolio?" come back to the homepage (`../#p-about`, or `../` for the laptop). The guest notes post to Formspree, as in the room project.
 
 ## 6. Content (as of 2026-12-05)
 
@@ -179,9 +160,7 @@ The README has the file layout. A few things it leaves out:
 
 ## 7. Open decisions (ask Vi)
 
-1. **The room:** on hold (`ROOM_READY = false`) until Vi is happy with it. Before turning it back on:
-   - decide what `/room/` with no hash should show (today it's the old placeholder portfolio);
-   - rewrite the homepage's door card (`#portal`). Its copy ("In the full site…", "Open Vi's room ↗" in a new tab) dates from when the room was a separate Artifact; on the real site the door can open `room/#door` directly.
+1. **The room:** done in item 24 of section 3 (2026-12-07): `/room/` with no hash goes to the hill, and the door card was replaced by the tips dialog.
 2. **The blog:** the old blog and the bucket list live only in `/2025/`. Link a blog from the homepage again once the redesigned one is ready.
 3. **NVIDIA:** keep it visible, or hide it until the Summer 2027 decision is final?
 4. **Mobile map mode** for the easter egg: build it or not?
