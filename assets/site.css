@@ -410,6 +410,8 @@ a.p-row:hover .p-tags b, a.p-row:focus-visible .p-tags b { color: inherit; }   /
 .tips-card h2 { font: 500 clamp(28px, 4vw, 40px)/1.08 var(--f-geist); letter-spacing: -.035em; margin: 0 44px 18px 0; }
 .tips-card ul { margin: 0; padding-left: 1.2em; display: grid; gap: 14px; font: 400 16px/1.45 var(--f-geist); }
 .tips-actions { margin-top: 22px; }
+/* dark: the navy pill would vanish on the dark card, so it turns light (the page stays black and white) */
+:root[data-dark="1"] .tips .btn-ink { background: var(--fg); color: var(--bg); }
 .tips-x {
   position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0;
   border: 0; border-radius: 999px; background: transparent; color: var(--fg-2); font: 400 26px/1 var(--f-geist); cursor: pointer;
