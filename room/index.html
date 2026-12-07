@@ -10954,7 +10954,7 @@ function siteCoverOut() { const c = document.getElementById('site-cover'); if (!
   if (reduce) { c.remove(); return; } c.style.opacity = 0; c.style.pointerEvents = 'none'; setTimeout(() => c.remove(), 700); }
 function siteLeave(url) { try { sessionStorage.setItem('vi-room-back', '1'); } catch (e) {}
   let c = document.getElementById('site-cover'); if (!c) { c = document.createElement('div'); c.id = 'site-cover'; c.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#ff6a13;opacity:0;transition:opacity .4s ease'; document.body.append(c); }
-  if (reduce) { location.href = url; return; } c.dataset.out = ''; void c.offsetWidth; c.style.opacity = 1; setTimeout(() => { location.href = url; }, 420); }
+  if (reduce) { location.href = url; return; } c.dataset.out = 'leave'; void c.offsetWidth; c.style.opacity = 1; setTimeout(() => { location.href = url; }, 420); }
 if (!['room', 'door', 'inside'].includes(location.hash.slice(1))) history.replaceState(null, '', '#door');
 const start = location.hash.slice(1);
 if (start === 'room' || start === 'door' || start === 'inside') { lastEnterBtn = $('[data-enter]'); show('room', start === 'inside' ? 'inside' : 'hill'); }
