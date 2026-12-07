@@ -14,6 +14,7 @@
 <script src="assets/site.js" defer></script>
 </head>
 <body>
+<script>try { if (sessionStorage.getItem('vi-room-back') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.dataset.back = 1; } catch (e) {}</script>
 <div class="bg" id="bg" aria-hidden="true"><canvas id="bg-base"></canvas><canvas id="bg-touch"></canvas><span class="eg-pin" id="eg-pin" hidden><i></i></span></div>
 
 <main>
@@ -90,17 +91,17 @@
   </div>
 </div>
 
-<div class="portal-black" id="portal-black" hidden></div>
-<div class="portal-glow" id="portal-glow" hidden></div>
-<div class="portal" id="portal" role="dialog" aria-modal="true" aria-labelledby="portal-title" hidden>
-  <div class="portal-card" id="portal-card">
-    <p class="eye">In the full site</p>
-    <h2 id="portal-title">This is where the door to Vi's room opens.</h2>
-    <p>The portfolio stays black and white, so the room is the first real color anyone sees.</p>
-    <div class="portal-actions">
-      <a class="btn btn-ink" id="room-link" target="_blank" rel="noopener">Open Vi's room ↗</a>
-      <button class="btn btn-line" type="button" id="portal-back">Back to the page</button>
-    </div>
+<div class="wipe" id="wipe" hidden></div>
+<div class="tips" id="tips" role="dialog" aria-modal="true" aria-labelledby="tips-title" hidden>
+  <div class="tips-card" id="tips-card">
+    <button class="tips-x" type="button" id="tips-close" aria-label="Close">×</button>
+    <h2 id="tips-title">For the best experience</h2>
+    <ul>
+      <li>Turn off power saving (Low Power Mode / Energy Saver). It slows the 3D down.</li>
+      <li>Turn your sound on. Headphones are nice.</li>
+      <li>A laptop or desktop works best.</li>
+    </ul>
+    <div class="tips-actions"><a class="btn btn-ink" id="tips-go" href="room/#door">Let's go!</a></div>
   </div>
 </div>
 </body>

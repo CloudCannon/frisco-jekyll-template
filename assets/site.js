@@ -2,7 +2,7 @@
    Add hidden: true to any entry to take it off the page without deleting it.
    [Brackets] show as placeholders. */
 const ROOM_URL = 'room/#door';
-const ROOM_READY = false;   // the room isn't finished: About me (and any link into the room) says "Coming soon!"; true opens it again
+const ROOM_READY = true;   // true: About me opens the best-experience dialog, then the room; false takes the room offline and About me says "Coming soon!" again
 const EMAIL = 'vido.6123@gmail.com';
 const GITHUB = 'https://github.com/havido';
 const LINKEDIN = 'https://www.linkedin.com/in/vi-h-do/';
@@ -165,7 +165,6 @@ $('#p-rows').innerHTML = projects.map(p => {
   return p.url ? `<a class="p-row" href="${esc(p.url)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="p-row">${inner}</div>`;
 }).join('');
 $('#p-about-text').textContent = ABOUT;
-$('#room-link').href = ROOM_URL;
 $('#foot').innerHTML = `<span>© 2026 Vi Do · Best viewed on a laptop</span><span class="foot-links"><a href="${GITHUB}" target="_blank" rel="noopener">GitHub</a>${LINKEDIN ? `<a href="${esc(LINKEDIN)}" target="_blank" rel="noopener">LinkedIn</a>` : '<span class="ph">LinkedIn</span>'}${RESUME_URL ? `<a href="${esc(RESUME_URL)}" target="_blank" rel="noopener">Résumé</a>` : '<span class="ph">Résumé</span>'}<span>${fmt(EMAIL)}</span></span><span class="foot-credit">The map behind this page is the real Vancouver North Shore. Elevation: Mapzen Terrain Tiles. Summit names: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</span>`;
 tickClock(); setInterval(tickClock, 15000);
 
@@ -587,7 +586,7 @@ const EG = (() => {
     pin.style.transform = `translate(${p.x}px, ${p.y}px)`;
   }
   document.addEventListener('click', e => {
-    if (portalState || e.target.closest('a, button, input, textarea, [role="link"]')) return;
+    if (!$('#tips').hidden || e.target.closest('a, button, input, textarea, [role="link"]')) return;
     const x = e.clientX, y = e.clientY, here = BG.locate(x, y);
     coordsEl.textContent = `${deg(here.lat, 'N', 'S')}, ${deg(here.lon, 'E', 'W')} · ${meters(Math.max(0, here.ele))}`;
     let best = null, bd = touch.matches ? 34 : 22;               // a summit counts if the click lands this close (px)
@@ -619,36 +618,49 @@ const EG = (() => {
   return { placePin, found };
 })();
 
-/* ---------- the portal: the page goes dark, then a door opens a crack of light ---------- */
-const portal = $('#portal'), black = $('#portal-black'), glow = $('#portal-glow');
-let portalState = null;
-function openPortal(src) {
-  portal.hidden = false; lock(true);
-  portalState = { src, anims: [] };
-  if (reduce) { $('#portal-back').focus(); return; }
-  black.hidden = false; glow.hidden = false;
-  portalState.anims.push(black.animate([{ opacity: 0 }, { opacity: 1, offset: .2 }, { opacity: 1 }], { duration: 2300, fill: 'forwards' }));
-  portalState.anims.push(glow.animate([{ opacity: 0 }, { opacity: 0, offset: .28 }, { opacity: 1, offset: .42 }, { opacity: .9, offset: .62 }, { opacity: 0, offset: .85 }], { duration: 2300, fill: 'forwards' }));
-  portalState.anims.push(portal.animate([
-    { clipPath: 'inset(0 50% 0 50%)', offset: 0 },
-    { clipPath: 'inset(0 50% 0 50%)', offset: .3, easing: 'cubic-bezier(.2,.8,.2,1)' },
-    { clipPath: 'inset(0 49.4% 0 49.4%)', offset: .45 },
-    { clipPath: 'inset(0 49.4% 0 49.4%)', offset: .6, easing: 'cubic-bezier(.65,0,.35,1)' },
-    { clipPath: 'inset(0 0% 0 0%)', offset: 1 },
-  ], { duration: 2300, easing: 'linear', fill: 'both' }));
-  portalState.anims.push($('#portal-card').animate([{ opacity: 0, transform: 'translateY(16px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 1900, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' }));
-  setTimeout(() => $('#portal-back').focus({ preventScroll: true }), 1900);
+/* ---------- About me: the tips dialog, then an orange circle into the room (and back out of it) ---------- */
+const tips = $('#tips'), wipe = $('#wipe'), go = $('#tips-go');
+let tipsSrc = null, prefetched = false;
+const hot = () => getComputedStyle(document.documentElement).getPropertyValue('--hot').trim() || '#ff6a13';
+const radius = (x, y) => Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+function openTips(src) {
+  tipsSrc = src; tips.hidden = false; lock(true);
+  if (!prefetched) { prefetched = true; document.head.append(Object.assign(document.createElement('link'), { rel: 'prefetch', href: 'room/index.html' })); }
+  if (!reduce) $('#tips-card').animate([{ opacity: 0, transform: 'translateY(16px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 400, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  go.focus({ preventScroll: true });
 }
-function closePortal() {
-  if (!portalState) return;
-  const { src, anims } = portalState; portalState = null;
-  const done = () => { anims.forEach(a => a.cancel()); portal.hidden = true; black.hidden = true; glow.hidden = true; lock(false); src.focus({ preventScroll: true }); };
-  if (reduce) return done();
-  Promise.all([portal, black].map(el => el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }).finished)).then(() => {
-    portal.getAnimations().forEach(a => a.cancel()); black.getAnimations().forEach(a => a.cancel()); done();
-  });
+function closeTips() {
+  if (tips.hidden) return;
+  tips.hidden = true; lock(false); tipsSrc?.focus({ preventScroll: true }); tipsSrc = null;
 }
-$('#portal-back').addEventListener('click', closePortal);
+function wipeTo(url, from) {
+  if (reduce) { location.href = url; return; }
+  const r = from.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  wipe.style.background = hot(); wipe.hidden = false;
+  wipe.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius(x, y)}px at ${x}px ${y}px)`] },
+    { duration: 750, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' }).finished.then(() => { location.href = url; });
+}
+go.addEventListener('click', e => { e.preventDefault(); wipeTo(ROOM_URL, go); });
+$('#tips-close').addEventListener('click', closeTips);
+tips.addEventListener('click', e => { if (e.target === tips) closeTips(); });
+tips.addEventListener('keydown', e => {   // keep Tab inside the dialog
+  if (e.key !== 'Tab') return;
+  const f = [...tips.querySelectorAll('button, a[href]')], i = f.indexOf(document.activeElement);
+  if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+});
+// back from the room: the page starts covered in orange, and the circle shrinks into About me
+(function back() {
+  let flag = null; try { flag = sessionStorage.getItem('vi-room-back'); sessionStorage.removeItem('vi-room-back'); } catch (e) {}
+  if (!flag || reduce) { delete document.documentElement.dataset.back; return; }
+  const door = document.querySelector('[data-portal]');
+  wipe.style.background = hot(); wipe.hidden = false; delete document.documentElement.dataset.back;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const r = (location.hash === '#p-about' && door ? door : document.body).getBoundingClientRect();
+    const x = r.left + Math.min(r.width, innerWidth) / 2, y = location.hash === '#p-about' && door ? r.top + r.height / 2 : innerHeight / 2;
+    wipe.animate({ clipPath: [`circle(${radius(x, y)}px at ${x}px ${y}px)`, `circle(0px at ${x}px ${y}px)`] },
+      { duration: 600, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' }).finished.then(() => { wipe.hidden = true; wipe.getAnimations().forEach(a => a.cancel()); if (door && location.hash === '#p-about') door.focus({ preventScroll: true }); });
+  }));
+})();
 const soonEl = Object.assign(document.createElement('div'), { className: 'soon' });
 soonEl.setAttribute('role', 'status');
 document.body.appendChild(soonEl);
@@ -663,10 +675,9 @@ function soon(el) {
 }
 addEventListener('scroll', () => soonEl.classList.remove('on'), { passive: true });
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-portal]');
-  if (b) { if (ROOM_READY) openPortal(b); else soon(b); return; }
-  const a = !ROOM_READY && e.target.closest(`a[href="${ROOM_URL}"]`);   // any other link into the room
-  if (a) { e.preventDefault(); soon(a); }
+  const b = e.target.closest('[data-portal]') || e.target.closest(`a[href="${ROOM_URL}"]:not(#tips-go)`);
+  if (!b) return;
+  e.preventDefault(); if (ROOM_READY) openTips(b); else soon(b);
 });
 
 /* ---------- theme: a circle wipes out from the button ---------- */
@@ -699,7 +710,7 @@ document.addEventListener('click', e => {
   const t = document.querySelector(a.getAttribute('href'));
   if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { closePortal(); setMenu(false); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeTips(); setMenu(false); } });
 
 syncTheme();
 BG.ready.then(() => { BG.build(); setTimeout(() => BG.intro(), 900); });

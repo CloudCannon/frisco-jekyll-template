@@ -395,25 +395,29 @@ a.p-row:hover .p-tags b, a.p-row:focus-visible .p-tags b { color: inherit; }   /
 .soon.on { opacity: 1; transform: translate(-50%, calc(-100% - 14px)); }
 .soon::after { content: ""; position: absolute; left: 50%; bottom: -4px; width: 10px; height: 10px; margin-left: -5px; border-radius: 2px; background: inherit; transform: rotate(45deg); }
 
-/* ---------- the room behind the About button ---------- */
-.portal-black { position: fixed; inset: 0; z-index: 99; background: var(--black); opacity: 0; }
-.portal {
-  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: auto;
+/* ---------- About me: the best-experience dialog, and the orange circle that leads into the room ---------- */
+.tips {
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: auto; background: rgba(0, 0, 0, .35);
   padding: max(24px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
-  background:
-    radial-gradient(110% 80% at 18% 12%, var(--room-a) 0%, transparent 55%),
-    radial-gradient(90% 90% at 88% 92%, var(--room-d) 0%, transparent 60%),
-    linear-gradient(135deg, var(--room-b), var(--room-b) 40%, var(--room-c) 78%, var(--room-d));
 }
-.portal-glow { position: fixed; z-index: 101; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--room-a); box-shadow: 0 0 40px 14px var(--room-a); opacity: 0; pointer-events: none; }
-.portal-card {
-  max-width: 540px; background: var(--cream); color: var(--ink); border-radius: 30px;
-  padding: clamp(28px, 5vw, 48px); box-shadow: 0 30px 80px rgba(29, 35, 71, .35);
+:root[data-theme="dark"] .tips { background: rgba(0, 0, 0, .5); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tips { background: rgba(0, 0, 0, .5); } }
+.tips-card {
+  position: relative; width: 100%; max-width: 440px; padding: clamp(26px, 5vw, 36px);
+  background: var(--card-hi); color: var(--fg); border: 1px solid var(--card-line); border-radius: var(--r); box-shadow: var(--card-shadow-hi);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
 }
-.portal-card .eye { font: 500 11px/1.4 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; opacity: .65; margin: 0 0 14px; }
-.portal-card h2 { font: 500 clamp(28px, 4vw, 40px)/1.08 var(--f-geist); letter-spacing: -.035em; margin: 0 0 14px; }
-.portal-card p { margin: 0 0 12px; font-weight: 400; }
-.portal-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.tips-card h2 { font: 500 clamp(28px, 4vw, 40px)/1.08 var(--f-geist); letter-spacing: -.035em; margin: 0 44px 18px 0; }
+.tips-card ul { margin: 0; padding-left: 1.2em; display: grid; gap: 14px; font: 400 16px/1.45 var(--f-geist); }
+.tips-actions { margin-top: 22px; }
+.tips-x {
+  position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0;
+  border: 0; border-radius: 999px; background: transparent; color: var(--fg-2); font: 400 26px/1 var(--f-geist); cursor: pointer;
+}
+.tips-x:hover, .tips-x:focus-visible { background: var(--hover); color: var(--fg); }
+.wipe, :root[data-back]::after { position: fixed; inset: 0; z-index: 200; background: var(--hot); pointer-events: none; }
+:root[data-back]::after { content: ""; }   /* coming back from the room: covered from the first paint, until the script takes over with .wipe */
+@media (max-width: 760px) { .tips-card { max-width: 358px; margin-inline: auto; } }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 22px;
   border: 0; border-radius: 999px; font: 500 16px/1 var(--f-geist); letter-spacing: -.01em; text-decoration: none; cursor: pointer;
